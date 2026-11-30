@@ -1,0 +1,16 @@
+# Videos fuente (>100 MB, GitHub los rechaza; la página usa assets/video/)
+LandingDefy-Comercial/DEFYNIA - *.mp4
+
+# Herramientas de trabajo, no forman parte del sitio
+.claude/
+.taste-skill/
+skills-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# node_modules NO se ignora: las páginas cargan three/anime desde ../node_modules
+
+# Documento interno de requerimientos
+LandingDefy-RequetimientosMane/*.pdf

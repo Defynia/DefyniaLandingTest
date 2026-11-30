@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>defynia — Ciberseguridad gestionada para empresas en México</title>
+<meta name="description" content="Una sola operación de seguridad sobre Fortinet, Aruba, SentinelOne y Veeam. Prevenimos, detectamos y te recuperamos, para que tu equipo se enfoque en el negocio.">
+<meta name="theme-color" content="#12052E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="defynia">
+<meta property="og:title" content="defynia — Ciberseguridad gestionada para empresas en México">
+<meta property="og:description" content="Una sola operación de seguridad sobre Fortinet, Aruba, SentinelOne y Veeam. Prevenimos, detectamos y te recuperamos.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script>
+  // Oculta estados iniciales solo si habrá animación; si el módulo no arranca en 4 s, se muestra todo.
+  // ?motion=1 fuerza la experiencia completa aunque el sistema pida movimiento reducido (revisión/QA).
+  window.__defyForceMotion = /[?&]motion=1\b/.test(location.search);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__defyForceMotion) {
+    document.documentElement.classList.add('reduce-motion');
+  } else {
+    document.documentElement.classList.add('js-anim');
+    setTimeout(function () { if (!window.__defyReady) document.documentElement.classList.remove('js-anim'); }, 4000);
+  }
+</script>
+<script type="importmap">
+  { "imports": { "animejs": "../node_modules/animejs/dist/bundles/anime.esm.min.js",
+    "three": "../node_modules/three/build/three.module.js",
+    "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="defynia — inicio">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h24v12c0 6.8-5 11.2-12 13.4C9 27.2 4 22.8 4 16z"/><path d="M12.5 22V10h8M12.5 16h6"/></svg>
+    <span>defynia</span>
+  </a>
+  <nav aria-label="Principal">
+    <ul class="nav__links">
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#propuesta">Propuesta</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#por-que">Por qué defynia</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--neon nav__cta" href="#contacto" data-magnet>Diagnóstico</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+</header>
+
+<!-- Índice de capítulos (visible durante las soluciones) -->
+<nav class="rail" aria-label="Capas de seguridad">
+  <ol>
+    <li><a href="#red"><span>01</span>Red</a></li>
+    <li><a href="#aruba"><span>02</span>Wi-Fi</a></li>
+    <li><a href="#endpoint"><span>03</span>Endpoint</a></li>
+    <li><a href="#datos"><span>04</span>Datos</a></li>
+    <li><a href="#vulnerabilidades"><span>05</span>Vulnerab.</a></li>
+  </ol>
+</nav>
+
+<main id="contenido">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__pin">
+    <svg class="hero__geo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 640H560l90-90h810"/>
+      <path d="M0 210h340l60 60h1060"/>
+      <circle cx="1160" cy="270" r="120"/>
+      <circle cx="1160" cy="270" r="190"/>
+      <path d="M220 900V420l70-70"/>
+      <path d="M1260 900V700l-80-80H900"/>
+    </svg>
+    <div class="hero__cubes" aria-hidden="true">
+      <span class="cube" style="--x:12%;--y:22%;--s:34px"></span>
+      <span class="cube" style="--x:84%;--y:16%;--s:22px"></span>
+      <span class="cube" style="--x:74%;--y:74%;--s:46px"></span>
+      <span class="cube" style="--x:22%;--y:78%;--s:18px"></span>
+      <span class="cube" style="--x:52%;--y:12%;--s:14px"></span>
+    </div>
+
+    <p class="hero__kicker" data-hero-in><span class="dot" aria-hidden="true"></span>Ciberseguridad gestionada para empresas en México</p>
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__word" data-split-chars>defynia</span>
+      <span class="sr-only">: ciberseguridad gestionada para empresas en México</span>
+    </h1>
+    <div class="hero__bottom">
+      <p class="hero__lead" data-hero-in>Una sola operación de seguridad sobre <strong>Fortinet</strong>, <strong>Aruba</strong>, <strong>SentinelOne</strong> y <strong>Veeam</strong>. Prevenimos, detectamos y te recuperamos, para que tu equipo se enfoque en el negocio.</p>
+      <div class="hero__actions" data-hero-in>
+        <a class="btn btn--primary" href="#contacto" data-magnet>Empezar diagnóstico <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn--ghost" href="#soluciones">Ver soluciones</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#soluciones" data-hero-in aria-label="Desplázate para descubrir las soluciones">
+      <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
+      <span>Desplázate</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═════════ MARQUESINA CINÉTICA (transición) ═════════ -->
+<section class="band" aria-label="Prevenir, detectar, responder, recuperar">
+  <div class="band__row band__row--big" aria-hidden="true">
+    <span>Prevenir</span><i>✦</i><span class="o">Detectar</span><i>✦</i><span>Responder</span><i>✦</i><span class="o">Recuperar</span><i>✦</i><span>Prevenir</span><i>✦</i><span class="o">Detectar</span><i>✦</i><span>Responder</span><i>✦</i><span class="o">Recuperar</span>
+  </div>
+  <div class="band__row band__row--small" aria-hidden="true">
+    <span>FortiGate NGFW</span><span>Aruba Wi-Fi</span><span>SD-WAN</span><span>SentinelOne XDR</span><span>Respuesta autónoma</span><span>Veeam inmutable</span><span>Regla 3-2-1-1-0</span><span>Escaneo de vulnerabilidades</span><span>Soporte en español</span><span>FortiGate NGFW</span><span>Aruba Wi-Fi</span><span>SD-WAN</span><span>SentinelOne XDR</span>
+  </div>
+  <p class="sr-only">Prevenir, detectar, responder y recuperar.</p>
+</section>
+
+<!-- ═════════ SOLUCIONES: CAPÍTULOS POR CAPA ═════════ -->
+<div class="solutions" id="soluciones">
+  <header class="solutions__intro">
+    <p class="eyebrow" data-reveal>Infraestructura y seguridad · un solo sistema</p>
+    <h2 class="display" data-reveal data-split-words>Cada capa, desarmada pieza por pieza.</h2>
+    <p class="solutions__lead" data-reveal>Las soluciones trabajan como un solo sistema. Desplázate para explorar cada equipo y su función.</p>
+  </header>
+
+  <!-- 01 · RED · FORTINET -->
+  <section class="chapter" id="red" data-side="right" data-scene="fortinet" aria-labelledby="red-title">
+    <div class="chapter__pin">
+      <span class="chapter__ghost" aria-hidden="true">01</span>
+      <div class="chapter__grid">
+        <div class="chapter__text">
+          <p class="chapter__meta" data-ch-in><span>01</span>Capa de red</p>
+          <p class="chapter__brand" data-ch-in>Fortinet</p>
+          <h3 class="chapter__title" id="red-title" data-ch-in>Perímetro inteligente y segmentado entre sedes.</h3>
+          <p class="chapter__desc" data-ch-in>Firewalls FortiGate, SD-WAN y segmentación entre sedes. Visibilidad continua de cada sede: disponibilidad, latencia y tráfico, con alertas antes de que el usuario lo note.</p>
+          <ul class="chapter__list">
+            <li>NGFW con IPS y filtrado web</li>
+            <li>SD-WAN y VPN entre sucursales</li>
+            <li>Logs centralizados en FortiAnalyzer</li>
+            <li>Alertas y reportes de disponibilidad</li>
+          </ul>
+          <a class="chapter__link" href="#contacto">Cotizar esta capa <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="chapter__visual">
+          <div class="stage" aria-hidden="true"></div>
+          <figcaption><span>FortiGate · Security Fabric</span><em data-model-note>Modelo 3D ilustrativo, sin marcas del fabricante</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · WI-FI · ARUBA -->
+  <section class="chapter" id="aruba" data-side="left" data-scene="aruba" aria-labelledby="aruba-title">
+    <div class="chapter__pin">
+      <span class="chapter__ghost" aria-hidden="true">02</span>
+      <div class="chapter__grid">
+        <div class="chapter__text">
+          <p class="chapter__meta" data-ch-in><span>02</span>Conectividad inalámbrica</p>
+          <p class="chapter__brand" data-ch-in>Aruba</p>
+          <h3 class="chapter__title" id="aruba-title" data-ch-in>Conectividad Wi-Fi empresarial para cada espacio.</h3>
+          <p class="chapter__desc" data-ch-in>Puntos de acceso Aruba para construir una infraestructura inalámbrica alineada con la cobertura, densidad de usuarios y necesidades de conectividad de cada entorno.</p>
+          <ul class="chapter__list">
+            <li>Puntos de acceso inalámbricos</li>
+            <li>Diseño de cobertura y capacidad</li>
+            <li>Conectividad para usuarios y dispositivos</li>
+            <li>Infraestructura Wi-Fi para empresas</li>
+          </ul>
+          <a class="chapter__link" href="#contacto">Cotizar esta solución <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="chapter__visual">
+          <div class="stage" aria-hidden="true"></div>
+          <figcaption><span>Aruba · Access Point</span><em data-model-note>Modelo 3D ilustrativo, sin marcas del fabricante</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · ENDPOINT · SENTINELONE -->
+  <section class="chapter" id="endpoint" data-side="right" data-scene="sentinelone" aria-labelledby="ep-title">
+    <div class="chapter__pin">
+      <span class="chapter__ghost" aria-hidden="true">03</span>
+      <div class="chapter__grid">
+        <div class="chapter__text">
+          <p class="chapter__meta" data-ch-in><span>03</span>Capa de endpoint</p>
+          <p class="chapter__brand" data-ch-in>SentinelOne</p>
+          <h3 class="chapter__title" id="ep-title" data-ch-in>Detección y respuesta autónoma con IA.</h3>
+          <p class="chapter__desc" data-ch-in>Singularity XDR: detección conductual y respuesta autónoma en endpoints y servidores, con nuestro equipo haciendo el triage.</p>
+          <ul class="chapter__list">
+            <li>EDR / XDR en equipos y servidores</li>
+            <li>Aislamiento y reversión de ransomware</li>
+            <li>Threat hunting y triage de alertas</li>
+            <li>Despliegue y afinación de políticas</li>
+          </ul>
+          <a class="chapter__link" href="#contacto">Cotizar esta capa <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="chapter__visual">
+          <div class="stage" aria-hidden="true"></div>
+          <figcaption><span>Singularity XDR</span><em data-model-note>Representación 3D conceptual: no es hardware del fabricante</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · DATOS · VEEAM -->
+  <section class="chapter" id="datos" data-side="left" data-scene="veeam" aria-labelledby="data-title">
+    <div class="chapter__pin">
+      <span class="chapter__ghost" aria-hidden="true">04</span>
+      <div class="chapter__grid">
+        <div class="chapter__text">
+          <p class="chapter__meta" data-ch-in><span>04</span>Capa de datos</p>
+          <p class="chapter__brand" data-ch-in>Veeam</p>
+          <h3 class="chapter__title" id="data-title" data-ch-in>Recuperación garantizada, aunque todo lo demás falle.</h3>
+          <p class="chapter__desc" data-ch-in>Backup &amp; Replication: copias que nadie puede alterar ni borrar y que se prueban periódicamente para asegurar la recuperación.</p>
+          <ul class="chapter__list">
+            <li>Repositorios inmutables on-prem y nube</li>
+            <li>Microsoft 365 y servidores</li>
+            <li>Regla 3-2-1-1-0</li>
+            <li>Pruebas de restauración documentadas</li>
+            <li>Plan de recuperación ante desastres</li>
+          </ul>
+          <a class="chapter__link" href="#contacto">Cotizar esta capa <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="chapter__visual">
+          <div class="stage" aria-hidden="true"></div>
+          <figcaption><span>Backup &amp; Replication</span><em data-model-note>Representación 3D conceptual: no es hardware del fabricante</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · VULNERABILIDADES -->
+  <section class="chapter" id="vulnerabilidades" data-side="right" data-scene="vulnerabilities" aria-labelledby="vuln-title">
+    <div class="chapter__pin">
+      <span class="chapter__ghost" aria-hidden="true">05</span>
+      <div class="chapter__grid">
+        <div class="chapter__text">
+          <p class="chapter__meta" data-ch-in><span>05</span>Gestión de vulnerabilidades</p>
+          <p class="chapter__brand" data-ch-in>Vuln Mgmt</p>
+          <h3 class="chapter__title" id="vuln-title" data-ch-in>Escaneo continuo. Remediación priorizada.</h3>
+          <p class="chapter__desc" data-ch-in>Escaneo continuo, priorización por riesgo real y seguimiento hasta cerrar cada hallazgo.</p>
+          <ul class="chapter__list">
+            <li>Escaneos internos y externos</li>
+            <li>Priorización por exposición</li>
+            <li>Seguimiento hasta cerrar cada hallazgo</li>
+            <li>Reportes ejecutivos y técnicos</li>
+          </ul>
+          <a class="chapter__link" href="#contacto">Cotizar esta capa <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="chapter__visual">
+          <div class="stage" aria-hidden="true"></div>
+          <figcaption><span>Vulnerabilidades</span><em data-model-note>Representación 3D conceptual</em></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════ A. PROPUESTA DE VALOR ═════════ -->
+<section class="value" id="propuesta" aria-labelledby="value-title">
+  <div class="value__pin">
+    <div class="value__sticky">
+      <p class="eyebrow">Propuesta de valor</p>
+      <h2 class="value__statement" id="value-title" data-split-words>Operamos la seguridad de tu red, tus equipos y tus respaldos para que tú te ocupes de tu negocio.</h2>
+    </div>
+  </div>
+  <div class="anatomy" aria-labelledby="anatomy-title">
+    <div class="anatomy__head">
+      <p class="eyebrow">Anatomía de una respuesta</p>
+      <h3 class="h2" id="anatomy-title" data-reveal>Así responden las capas juntas ante un ransomware.</h3>
+      <p class="muted" data-reveal>Secuencia ilustrativa de cómo trabajan juntas las capas.</p>
+    </div>
+    <div class="anatomy__track">
+      <span class="anatomy__line" aria-hidden="true"><span></span></span>
+      <ol class="anatomy__steps">
+        <li><span class="node">01</span><strong>Detección</strong><em>SentinelOne</em><p>Cifrado masivo detectado; el proceso malicioso se identifica y se termina.</p></li>
+        <li><span class="node">02</span><strong>Contención</strong><em>SentinelOne + FortiGate</em><p>El equipo se aísla de la red y se bloquea la comunicación con el servidor C2.</p></li>
+        <li><span class="node">03</span><strong>Reversión</strong><em>SentinelOne</em><p>Reversión de cambios con instantáneas locales.</p></li>
+        <li><span class="node">04</span><strong>Recuperación</strong><em>Veeam</em><p>Restauración desde copia inmutable e incidente cerrado con reporte al cliente.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ B. SERVICIOS ═════════ -->
+<section class="services" id="servicios" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="services__head">
+      <p class="eyebrow eyebrow--neon" data-reveal>Servicios gestionados</p>
+      <h2 class="display display--light" id="services-title" data-reveal data-split-words>Cuatro servicios. Cero puntos ciegos.</h2>
+    </div>
+    <ol class="svc">
+      <li class="svc__row">
+        <span class="svc__n">01</span>
+        <div class="svc__main"><h3>Monitoreo de red</h3><span class="svc__code">NOC · FortiGate</span></div>
+        <div class="svc__body"><p>Vigilamos cada sede y administramos tus FortiGate: políticas afinadas, actualizaciones controladas y reportes de disponibilidad.</p>
+          <ul><li>Firewall de nueva generación</li><li>Monitoreo continuo por sede</li><li>Actualizaciones controladas</li></ul></div>
+      </li>
+      <li class="svc__row">
+        <span class="svc__n">02</span>
+        <div class="svc__main"><h3>XDR / EDR</h3><span class="svc__code">SentinelOne</span></div>
+        <div class="svc__body"><p>Revisamos cada alerta de tus equipos y servidores, contenemos el incidente y te entregamos un reporte al cerrarlo.</p>
+          <ul><li>Revisión de alertas</li><li>Contención y respuesta a incidentes</li><li>Reversión ante ransomware</li></ul></div>
+      </li>
+      <li class="svc__row">
+        <span class="svc__n">03</span>
+        <div class="svc__main"><h3>Respaldos inmutables</h3><span class="svc__code">Backup · Veeam</span></div>
+        <div class="svc__body"><p>Operamos tus copias y probamos la restauración para que, el día que la necesites, funcione.</p>
+          <ul><li>Repositorios on-prem y nube</li><li>Pruebas de restauración periódicas</li><li>Recuperación desde copia inmutable</li></ul></div>
+      </li>
+      <li class="svc__row">
+        <span class="svc__n">04</span>
+        <div class="svc__main"><h3>Vulnerabilidades</h3><span class="svc__code">Vuln Mgmt</span></div>
+        <div class="svc__body"><p>Te decimos qué corregir primero y damos seguimiento a la remediación con tu equipo de TI.</p>
+          <ul><li>Escaneo interno y externo</li><li>Reporte ejecutivo para dirección</li><li>Reporte técnico para TI</li></ul></div>
+      </li>
+    </ol>
+
+    <div class="process" aria-labelledby="process-title">
+      <h3 class="process__title" id="process-title" data-reveal>Cómo trabajamos: de la evaluación a la operación continua.</h3>
+      <ol class="process__steps">
+        <li data-reveal><span>01</span><strong>Evaluación de riesgos</strong><p>Revisamos perímetro, endpoints, respaldos y vulnerabilidades expuestas.</p><em>Entregable: reporte priorizado</em></li>
+        <li data-reveal><span>02</span><strong>Diseño de arquitectura</strong><p>Definimos la combinación de Fortinet, SentinelOne y Veeam adecuada a tu operación.</p><em>Entregable: arquitectura y plan</em></li>
+        <li data-reveal><span>03</span><strong>Implementación por fases</strong><p>Despliegue sin detener la operación, con ventanas acordadas y documentación.</p><em>Entregable: memoria técnica</em></li>
+        <li data-reveal><span>04</span><strong>Operación y mejora</strong><p>Monitoreo, respuesta a incidentes y revisión periódica de la postura.</p><em>Entregable: reporte ejecutivo</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ C. POR QUÉ DEFYNIA ═════════ -->
+<section class="why" id="por-que" aria-labelledby="why-title">
+  <div class="why__pin">
+    <div class="why__grid">
+      <div class="why__text">
+        <p class="eyebrow">Por qué defynia</p>
+        <h2 class="display" id="why-title">Cuatro capas que trabajan como un solo sistema.</h2>
+        <dl class="why__list">
+          <div><dt>Una sola operación</dt><dd>Red, conectividad inalámbrica, endpoint, datos y vulnerabilidades bajo una misma operación de seguridad sobre Fortinet, Aruba, SentinelOne y Veeam.</dd></div>
+          <div><dt>Partimos de lo que ya operas</dt><dd>Diagnosticamos tus firewalls, antivirus y respaldos actuales y proponemos integrar, reemplazar o complementar solo lo necesario.</dd></div>
+          <div><dt>¿Ya tienes FortiGate?</dt><dd>Administración y monitoreo continuo, afinación de políticas, actualizaciones controladas y correlación de sus eventos con endpoints y respaldos.</dd></div>
+          <div><dt>Servidores en México</dt><dd>Tu información se almacena en servidores en México.</dd></div>
+          <div><dt>Soporte en español</dt><dd>Atención y soporte en español.</dd></div>
+        </dl>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <g class="emblem__layers" fill="none" stroke-width="1.5">
+            <rect class="emblem__sq" x="70" y="70" width="260" height="260" rx="6"/>
+            <rect class="emblem__sq" x="70" y="70" width="260" height="260" rx="6"/>
+            <rect class="emblem__sq" x="70" y="70" width="260" height="260" rx="6"/>
+            <rect class="emblem__sq" x="70" y="70" width="260" height="260" rx="6"/>
+          </g>
+          <g class="emblem__tags" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.4">
+            <text x="70" y="56">01 RED</text><text x="330" y="56" text-anchor="end">02 ENDPOINT</text>
+            <text x="70" y="356">04 VULNERAB.</text><text x="330" y="356" text-anchor="end">03 DATOS</text>
+          </g>
+          <g transform="translate(120 120) scale(5)" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <path class="emblem__logo" d="M4 4h24v12c0 6.8-5 11.2-12 13.4C9 27.2 4 22.8 4 16z"/>
+            <path class="emblem__logo" d="M12.5 22V10h8M12.5 16h6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ D. CONTACTO ═════════ -->
+<!-- Llena data-email / data-phone (formato internacional, p. ej. +52 55 1234 5678) para mostrar los botones (ver README). -->
+<section class="contact" id="contacto" aria-labelledby="contact-title" data-email="" data-phone="">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--neon" data-reveal>Diagnóstico</p>
+    <h2 class="contact__title" id="contact-title" data-split-chars>Hablemos.</h2>
+    <div class="contact__grid">
+      <div>
+        <p class="contact__lead" data-reveal>Cuéntanos qué proteger. Nosotros hacemos el resto.</p>
+        <p class="muted-light" data-reveal>Recibe un reporte de exposición con hallazgos priorizados y una propuesta de arquitectura. Un especialista te contactará para agendar el diagnóstico.</p>
+        <div class="contact__actions" data-reveal>
+          <a class="btn btn--neon btn--lg" data-cta="email" data-magnet hidden>Solicitar diagnóstico <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="btn btn--outline-light btn--lg" data-cta="whatsapp" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <dl class="channels" id="canales">
+        <div data-reveal><dt>Correo</dt><dd data-channel="email">[Correo de ventas]</dd></div>
+        <div data-reveal><dt>Teléfono</dt><dd data-channel="phone">[Teléfono]</dd></div>
+        <div data-reveal><dt>Ubicación</dt><dd>[Ciudad, México]</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p class="footer__claim">Seguridad que se adelanta al siguiente incidente.</p>
+    <ul class="footer__links">
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#por-que">Por qué defynia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer__legal"><span>© 2026 defynia</span><a href="#top">Volver arriba ↑</a></div>
+  <p class="footer__word" aria-hidden="true">defynia</p>
+</footer>
+</body>
+</html>

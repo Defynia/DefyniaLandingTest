@@ -1,0 +1,13 @@
+/* ── Estados iniciales antes de que Anime.js tome el control ──────────────
+   Solo aplican con html.js-anim (se añade cuando NO hay prefers-reduced-motion).
+   El movimiento se limita al apartado 3D (#soluciones); el resto del sitio es estático. */
+.js-anim [data-reveal],
+.js-anim [data-ch-in],
+.js-anim .chapter .stage { opacity: 0; }
+
+/* Movimiento reducido (html.reduce-motion, ver <head>): sin pin, sin transiciones, todo visible. */
+.reduce-motion { scroll-behavior: auto; }
+.reduce-motion .stage::after { animation: none; }
+.reduce-motion .chapter { height: auto; }
+.reduce-motion .chapter__pin { position: relative; height: auto; padding: 8vh 0; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: .01ms !important; }

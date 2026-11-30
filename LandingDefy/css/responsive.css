@@ -1,0 +1,53 @@
+/* ── Laptop ── */
+@media (max-width: 1180px) {
+  .rail { display: none; }
+  .chapter__grid { padding-left: var(--pad); }
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+  .nav nav { display: none; }
+  .hero { height: 140vh; }
+  .scroll-cue { display: none; }
+  .stage { height: min(64vh, 520px); }
+
+  /* Capítulos sin pin: la secuencia se liga al paso de la sección por la pantalla */
+  .chapter { height: auto; overflow: hidden; }
+  .chapter__pin { position: relative; height: auto; overflow: visible; padding: 10vh 0; }
+  .chapter__grid { grid-template-columns: 1fr !important; padding-top: 0; padding-bottom: 0; }
+  .chapter[data-side] .chapter__visual { order: 1; }
+  .chapter[data-side] .chapter__text { order: 2; max-width: none; }
+  .chapter__ghost { top: 0; bottom: auto; font-size: 46vw; }
+
+  .anatomy__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .anatomy__line { display: none; }
+  .svc__row { grid-template-columns: 48px minmax(0, 1fr); }
+  .svc__body { grid-column: 2; }
+  .process__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .why { height: auto; }
+  .why__pin { position: relative; min-height: 0; }
+  .why__grid { grid-template-columns: 1fr; padding-top: 14vh; padding-bottom: 12vh; }
+  .emblem { order: -1; max-width: 340px; margin: 0 auto; }
+  .contact__grid { grid-template-columns: 1fr; }
+}
+
+/* ── Smartphone ── */
+@media (max-width: 560px) {
+  .nav { padding-left: 14px; }
+  .nav__brand span { font-size: 20px; }
+  .hero__pin { padding-top: 96px; }
+  .hero__word { font-size: 30vw; }
+  .hero__actions .btn { flex: 1 1 auto; justify-content: center; }
+  .band { padding: 28px 0; }
+  .anatomy__steps, .process__steps { grid-template-columns: 1fr; }
+  .why__list div { grid-template-columns: 1fr; gap: 4px; }
+  .contact__actions .btn { width: 100%; justify-content: center; }
+  .footer__legal { flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .stage { height: 380px; min-height: 0; }
+  .tech-labels text { font-size: 9px; }
+  .chapter__visual figcaption { padding-inline: 12px; line-height: 1.6; }
+}

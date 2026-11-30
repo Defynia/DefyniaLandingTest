@@ -1,0 +1,19 @@
+/* ── Estados iniciales antes de que Anime.js tome el control ──────────────
+   Solo aplican con html.js-anim (se añade cuando NO hay prefers-reduced-motion).
+   Sin JS o con movimiento reducido, todo el contenido es visible y estático. */
+.js-anim [data-hero-in],
+.js-anim .hero__word,
+.js-anim [data-reveal],
+.js-anim [data-ch-in],
+.js-anim .chapter .stage,
+.js-anim .contact__title { opacity: 0; }
+
+/* Movimiento reducido (html.reduce-motion, ver <head>): sin pin, sin transiciones, todo visible. */
+.reduce-motion { scroll-behavior: auto; }
+.reduce-motion .stage::after { animation: none; }
+.reduce-motion .hero, .reduce-motion .chapter, .reduce-motion .value__pin, .reduce-motion .why { height: auto; }
+.reduce-motion .hero__pin, .reduce-motion .chapter__pin, .reduce-motion .value__sticky, .reduce-motion .why__pin { position: relative; height: auto; min-height: 0; }
+.reduce-motion .hero__pin { min-height: 100svh; padding-bottom: 14vh; }
+.reduce-motion .chapter__pin { padding: 8vh 0; }
+.reduce-motion .value__sticky { padding-top: 16vh; padding-bottom: 6vh; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: .01ms !important; }
