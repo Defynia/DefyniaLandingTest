@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>defynia — Diseñamos, instalamos y operamos la tecnología de tu empresa</title>
+<meta name="description" content="defynia diseña, instala y opera la red, los equipos y los datos de tu empresa con Fortinet, HPE Aruba Networking, Nutanix y Veeam. Para gobierno, finanzas, industria y retail.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="defynia">
+<meta property="og:title" content="defynia — Diseñamos, instalamos y operamos la tecnología de tu empresa">
+<meta property="og:description" content="Fortinet, HPE Aruba Networking, Nutanix y Veeam, operados por un solo equipo. Para gobierno, finanzas, industria y retail.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter: respaldo de SF Pro fuera de Apple (en iPhone/Mac se usa SF Pro del sistema). Outfit: solo el wordmark. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<script>
+  // Tema: el del sistema por defecto; si la persona eligió uno con el interruptor, se respeta (antes de pintar).
+  try { var t = localStorage.getItem('defy-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // Oculta estados iniciales solo si habrá animación; si el módulo no arranca en 4 s, se muestra todo.
+  // ?motion=1 fuerza la experiencia completa aunque el sistema pida movimiento reducido (revisión/QA).
+  window.__defyForceMotion = /[?&]motion=1\b/.test(location.search);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__defyForceMotion) {
+    document.documentElement.classList.add('reduce-motion');
+  } else {
+    document.documentElement.classList.add('js-anim');
+    setTimeout(function () { if (!window.__defyReady) document.documentElement.classList.remove('js-anim'); }, 4000);
+  }
+</script>
+<script type="importmap">
+  { "imports": { "animejs": "../node_modules/animejs/dist/bundles/anime.esm.min.js",
+    "three": "../node_modules/three/build/three.module.js",
+    "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="nav__brand" href="#top" aria-label="defynia, inicio">
+      <img src="assets/logo-shield.svg" width="18" height="18" alt="">
+      <span>defynia</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#que-hacemos">Qué hacemos</a></li>
+        <li><a href="#sectores">Sectores</a></li>
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro">
+        <span class="theme-switch__thumb" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn--sm" href="#contacto">Diagnóstico</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ═════════ INICIO: escudo → defynia → qué hacemos → sectores → productos (todo ligado al scroll) ═════════ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <span class="hero__anchor hero__anchor--what" id="que-hacemos" aria-hidden="true"></span>
+  <span class="hero__anchor hero__anchor--sectors" id="sectores" aria-hidden="true"></span>
+  <div class="hero__pin">
+    <div class="hero__stage" aria-hidden="true">
+      <img class="hero__shield-fallback" src="assets/logo-shield.svg" alt="" width="390" height="386">
+    </div>
+
+    <h1 class="hero__brand" id="hero-title">
+      <span class="hero__word" data-split-chars>defynia</span>
+      <span class="sr-only">: diseñamos, instalamos y operamos la tecnología de tu empresa</span>
+    </h1>
+
+    <p class="hero__what" aria-hidden="true">Diseñamos, instalamos y operamos<br> la tecnología de tu empresa.</p>
+
+    <div class="sectors">
+      <h2 class="sr-only">Sectores</h2>
+      <article class="sector">
+        <h3 class="sector__title">Gobierno.</h3>
+        <p class="sector__text">Servicios públicos que no se detienen.</p>
+      </article>
+      <article class="sector">
+        <h3 class="sector__title">Finanzas.</h3>
+        <p class="sector__text">La confianza de tus clientes, protegida.</p>
+      </article>
+      <article class="sector">
+        <h3 class="sector__title">Industria y retail.</h3>
+        <p class="sector__text">Plantas y tiendas siempre conectadas.</p>
+      </article>
+    </div>
+
+    <div class="hero__products">
+      <p class="hero__products-lead">Con lo mejor de cada marca.</p>
+      <ul class="hero__brands">
+        <li><a href="#red">Fortinet</a></li>
+        <li><a href="#aruba">Aruba</a></li>
+        <li><a href="#nutanix">Nutanix</a></li>
+        <li><a href="#datos">Veeam</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PRODUCTOS: cada uno con su recorrido de cámara (js/scenes/*) ═════════ -->
+<div class="products" id="soluciones">
+
+  <section class="chapter" id="red" data-scene="fortinet" aria-labelledby="red-title">
+    <div class="chapter__pin">
+      <header class="chapter__head">
+        <h2 class="chapter__title" id="red-title">FortiGate</h2>
+        <p class="chapter__sub">Seguridad con chip propio.</p>
+        <a class="link-more" href="#contacto">Cotizar</a>
+      </header>
+      <div class="stage" aria-hidden="true"></div>
+      <ol class="captions">
+        <li><h3>Hecho para tu rack.</h3><p>Un equipo de 1U con 18 puertos RJ45, 8 SFP y 8 SFP+ de 10 Gb.</p></li>
+        <li><h3>El NP7.</h3><p>Un procesador de red diseñado por Fortinet. Acelera el firewall y la VPN en hardware, así que proteger tu red no la hace más lenta.</p></li>
+        <li><h3>9× más rendimiento de firewall.*</h3><p>Además, 7× en VPN IPsec y 4× en inspección de tráfico cifrado. El CP9 se encarga de revisar el contenido.</p></li>
+        <li><h3>Lo operamos por ti.</h3><p>Instalación, políticas, actualizaciones y monitoreo continuo de cada sede.</p></li>
+      </ol>
+      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span> *Según Fortinet (Security Compute Rating): promedio de la gama media FortiGate frente a equipos de precio similar.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="aruba" data-scene="aruba" aria-labelledby="aruba-title">
+    <div class="chapter__pin">
+      <header class="chapter__head">
+        <h2 class="chapter__title" id="aruba-title">HPE Aruba Networking</h2>
+        <p class="chapter__sub">Wi-Fi, switches y acceso. Desde una sola consola.</p>
+        <a class="link-more" href="#contacto">Cotizar</a>
+      </header>
+      <div class="stage" aria-hidden="true"></div>
+      <ol class="captions">
+        <li><h3>Wi-Fi 7.</h3><p>Access points de la serie 730 con tres radios (2.4, 5 y 6 GHz) y hasta 9.3 Gbps combinados.*</p></li>
+        <li><h3>Switch CX.</h3><p>Se apilan hasta 10 equipos y alimentan por PoE a access points, cámaras y teléfonos.</p></li>
+        <li><h3>Zero Trust.</h3><p>ClearPass identifica a cada usuario y dispositivo antes de dejarlo entrar a la red.</p></li>
+        <li><h3>AIOps.</h3><p>Aruba Central detecta anomalías y te dice cómo corregirlas antes de que las notes.</p></li>
+      </ol>
+      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span> *Dato de HPE Aruba Networking para la serie 730.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="nutanix" data-scene="nutanix" aria-labelledby="nutanix-title">
+    <div class="chapter__pin">
+      <header class="chapter__head">
+        <h2 class="chapter__title" id="nutanix-title">Nutanix</h2>
+        <p class="chapter__sub">Servidores, almacenamiento y red. En un solo equipo.</p>
+        <a class="link-more" href="#contacto">Cotizar</a>
+      </header>
+      <div class="stage" aria-hidden="true"></div>
+      <ol class="captions">
+        <li><h3>Todo en un chasis.</h3><p>La hiperconvergencia junta cómputo, almacenamiento y red en un equipo de 2U con 4 nodos.</p></li>
+        <li><h3>Almacenamiento distribuido.</h3><p>Los discos de todos los nodos trabajan como uno solo, sin un arreglo de almacenamiento aparte.</p></li>
+        <li><h3>Crece nodo por nodo.</h3><p>Cada nodo trae sus procesadores y su memoria. Para crecer, agregas otro.</p></li>
+        <li><h3>Una sola consola.</h3><p>La red viene integrada en cada nodo y Prism administra todo desde un solo lugar.</p></li>
+      </ol>
+      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span></p>
+    </div>
+  </section>
+
+  <section class="chapter" id="datos" data-scene="veeam" aria-labelledby="data-title">
+    <div class="chapter__pin">
+      <header class="chapter__head">
+        <h2 class="chapter__title" id="data-title">Veeam</h2>
+        <p class="chapter__sub">Tus datos siempre se pueden recuperar.</p>
+        <a class="link-more" href="#contacto">Cotizar</a>
+      </header>
+      <div class="stage" aria-hidden="true"></div>
+      <ol class="captions">
+        <li><h3>Respalda.</h3><p>Copias automáticas de tus servidores y de Microsoft 365, sin detener la operación.</p></li>
+        <li><h3>Replica.</h3><p>Una copia viaja fuera del sitio. Si pierdes el edificio, no pierdes tus datos.</p></li>
+        <li><h3>Inmutable.</h3><p>Nadie, ni siquiera un ransomware, puede alterar o borrar tus respaldos.</p></li>
+        <li><h3>Recupera.</h3><p>Probamos cada restauración. 3 copias, 2 medios, 1 fuera del sitio, 1 inmutable y 0 errores.</p></li>
+      </ol>
+      <p class="chapter__note"><span data-model-note>Representación conceptual con servidores genéricos.</span></p>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════ TAMBIÉN PROTEGEMOS ═════════ -->
+<section class="section section--alt" id="tambien" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 class="section__title" id="more-title" data-reveal>Y cada equipo, protegido.</h2>
+    <div class="tiles tiles--2">
+      <article class="tile" data-reveal>
+        <div class="tile__icon tile__icon--pulse" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h3 class="tile__title">SentinelOne</h3>
+        <p class="tile__lead">Detección y respuesta con IA en cada laptop y servidor.</p>
+        <p class="tile__text">Aísla el equipo afectado y revierte los cambios de un ransomware. Nuestro equipo revisa cada alerta.</p>
+      </article>
+      <article class="tile" data-reveal>
+        <div class="tile__icon tile__icon--scan" aria-hidden="true"><span></span></div>
+        <h3 class="tile__title">Vulnerabilidades</h3>
+        <p class="tile__lead">Sabes qué corregir primero.</p>
+        <p class="tile__text">Escaneamos tu red por dentro y por fuera, ordenamos los hallazgos por riesgo real y damos seguimiento hasta cerrar cada uno.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SERVICIOS ═════════ -->
+<section class="section" id="servicios" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 class="section__title" id="services-title" data-reveal>Nos encargamos de todo.</h2>
+    <p class="section__lead" data-reveal>Un solo equipo diseña, instala y opera tu tecnología.</p>
+    <div class="tiles tiles--3">
+      <article class="tile" data-reveal><h3 class="tile__title">Red y firewall</h3><p class="tile__text">Administramos tus FortiGate y vigilamos cada sede, con alertas antes de que alguien lo note.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Infraestructura</h3><p class="tile__text">Wi-Fi, switches y centro de datos hiperconvergente, operados desde una sola consola.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Detección y respuesta</h3><p class="tile__text">Revisamos cada alerta de tus equipos, contenemos el incidente y te entregamos un reporte.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Respaldos</h3><p class="tile__text">Operamos tus copias y probamos la restauración, para que funcione el día que la necesites.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Vulnerabilidades</h3><p class="tile__text">Te decimos qué corregir primero y damos seguimiento a la remediación con tu equipo de TI.</p></article>
+      <article class="tile tile--accent" data-reveal><h3 class="tile__title">Diagnóstico sin costo</h3><p class="tile__text">Revisamos tu red, tus equipos y tus respaldos, y te entregamos hallazgos priorizados.</p><a class="link-more" href="#contacto">Solicitarlo</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CÓMO TRABAJAMOS ═════════ -->
+<section class="section section--alt" id="proceso" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="section__title" id="process-title" data-reveal>Así trabajamos.</h2>
+    <ol class="steps">
+      <li data-reveal><span class="steps__n">1</span><h3>Evaluamos.</h3><p>Revisamos tu red, tus equipos, tus respaldos y lo que está expuesto.</p></li>
+      <li data-reveal><span class="steps__n">2</span><h3>Diseñamos.</h3><p>Elegimos la combinación de marcas que necesita tu operación. Ni más, ni menos.</p></li>
+      <li data-reveal><span class="steps__n">3</span><h3>Implementamos.</h3><p>Por fases, en ventanas acordadas y sin detener tu operación.</p></li>
+      <li data-reveal><span class="steps__n">4</span><h3>Operamos.</h3><p>Monitoreo, respuesta a incidentes y mejoras continuas, con reportes claros.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ POR QUÉ DEFYNIA ═════════ -->
+<section class="section" id="por-que" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 class="section__title" id="why-title" data-reveal>Todo en un solo lugar.</h2>
+    <div class="bento">
+      <article class="tile tile--wide" data-reveal><h3 class="tile__title">Una sola operación.</h3><p class="tile__text">Red, Wi-Fi, centro de datos, equipos y respaldos, con un solo responsable y un solo reporte.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Partimos de lo que ya tienes.</h3><p class="tile__text">Integramos, reemplazamos o complementamos solo lo necesario.</p></article>
+      <article class="tile" data-reveal><h3 class="tile__title">Servidores en México.</h3><p class="tile__text">Tu información se almacena en servidores en México.</p></article>
+      <article class="tile tile--wide" data-reveal><h3 class="tile__title">Soporte en español.</h3><p class="tile__text">Un equipo que conoce tu operación y te atiende en tu idioma.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONTACTO ═════════ -->
+<!-- Llena data-email / data-phone (formato internacional, p. ej. +52 55 1234 5678) para mostrar los datos y botones (ver README). -->
+<section class="section section--alt contact" id="contacto" aria-labelledby="contact-title" data-email="" data-phone="">
+  <div class="wrap">
+    <h2 class="contact__title" id="contact-title" data-split-chars>Hablemos.</h2>
+    <p class="section__lead" data-reveal>Agenda un diagnóstico sin costo. Un especialista te contacta en menos de un día hábil.</p>
+    <div class="contact__grid">
+      <!-- Formulario: lo procesa contacto.php (captcha + límites + filtrado). data-enabled="false" mientras no esté en el servidor. -->
+      <form class="form" id="form-contacto" action="contacto.php" method="post" novalidate data-enabled="false" data-turnstile-sitekey="" data-reveal>
+        <div class="form__row">
+          <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required maxlength="80"></label>
+          <label class="field"><span>Empresa</span><input name="empresa" autocomplete="organization" required maxlength="120"></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span>Correo de trabajo</span><input name="correo" type="email" autocomplete="email" required maxlength="160"></label>
+          <label class="field"><span>Teléfono <em>(opcional)</em></span><input name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +()\-]{7,20}"></label>
+        </div>
+        <label class="field"><span>Sector</span>
+          <select name="sector" required>
+            <option value="">Selecciona…</option>
+            <option>Gobierno</option><option>Finanzas</option><option>Industria</option><option>Retail</option><option>Otro</option>
+          </select>
+        </label>
+        <label class="field"><span>¿Qué necesitas?</span><textarea name="mensaje" rows="4" required minlength="10" maxlength="2000"></textarea></label>
+        <!-- Campo trampa: invisible para personas; si un bot lo llena, el servidor descarta el envío. -->
+        <label class="form__hp" aria-hidden="true">No llenar<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
+        <div class="form__captcha" data-captcha></div>
+        <div class="form__foot">
+          <button class="btn btn--lg" type="submit">Solicitar diagnóstico</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="contact__aside" data-reveal>
+        <dl class="channels" id="canales">
+          <div><dt>Correo</dt><dd data-channel="email">[Correo de ventas]</dd></div>
+          <div><dt>Teléfono</dt><dd data-channel="phone">[Teléfono]</dd></div>
+          <div><dt>Ubicación</dt><dd>[Ciudad, México]</dd></div>
+        </dl>
+        <div class="contact__actions">
+          <a class="link-more" data-cta="email" hidden>Escribir por correo</a>
+          <a class="link-more" data-cta="whatsapp" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__note">Fortinet, FortiGate, HPE Aruba Networking, Nutanix, Veeam y SentinelOne son marcas de sus respectivos dueños. Los modelos 3D son ilustrativos.</p>
+    <div class="footer__row">
+      <span>© 2026 defynia</span>
+      <ul class="footer__links">
+        <li><a href="#que-hacemos">Qué hacemos</a></li>
+        <li><a href="#sectores">Sectores</a></li>
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

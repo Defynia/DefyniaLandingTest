@@ -1,0 +1,6 @@
+{
+  "fortinet": { "file": "assets/models/fortinet/fortigate-400f.glb", "size": 3.4, "credit": "ilustrativo, basado en FortiGate 400F" },
+  "aruba": { "file": "assets/models/aruba/aruba-ap-cx.glb", "size": 3.4, "credit": "ilustrativo, AP serie 730 y switch CX 6300" },
+  "nutanix": { "file": "assets/models/nutanix/nutanix-nx-2u4n.glb", "size": 3.4, "credit": "ilustrativo, nodo NX 2U de 4 nodos" },
+  "veeam": { "file": "assets/models/veeam/veeam-replicacion.glb", "size": 3.4, "credit": "conceptual, con servidores genéricos" }
+}

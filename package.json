@@ -13,5 +13,8 @@
   "dependencies": {
     "animejs": "^4.5.0",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

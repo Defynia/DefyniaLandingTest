@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 386" fill="#6610F2">
+  <!-- Escudo defynia trazado de Defynia black@4x.png. Cada pieza es una malla aparte en ShieldHero.js. -->
+  <path id="left" d="M0 1H150V45H44V190Q44 231.3 79.5 255L172 316.7V370L59.5 295Q0 255.3 0 195Z"/>
+  <path id="stem" d="M173 1H216V370.7L194.5 385L173 370.7Z"/>
+  <path id="arm" d="M217 131H299V175H217Z"/>
+  <path id="right" d="M217 1H389V195Q389 255.3 329.5 295L240 354.7V301.3L309.5 255Q345 231.3 345 190V45H217Z"/>
+</svg>
