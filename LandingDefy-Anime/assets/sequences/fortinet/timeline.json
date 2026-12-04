@@ -24,6 +24,9 @@
     "webp"
   ],
   "variants": [
-    "d-light"
+    "d-dark",
+    "d-light",
+    "m-dark",
+    "m-light"
   ]
 }

@@ -21,6 +21,7 @@ function measure() {
   // 1) leer todo el layout…
   for (const it of items) {
     const r = it.el.getBoundingClientRect();
+    if (it.p >= 0 && (r.bottom < -vh || r.top > 2 * vh)) continue;
     // Distancia de scroll que falta para cada evento (> 0 → todavía no ocurre).
     const a = r.top + it.enter[1] * r.height - it.enter[0] * vh;
     const b = r.top + it.leave[1] * r.height - it.leave[0] * vh;

@@ -220,3 +220,22 @@ Server local: `python -m http.server 8765 --bind 127.0.0.1` desde `LandingDefyV2
   - `sequence.js` usa otra variante disponible mientras falta la que corresponde.
 - En escritorio hay un degradado del color del capítulo (`--chap`) detrás del texto, en `.stage:has(.product-canvas)::before`, para que se lea sobre los acercamientos.
 - WebP: el peso viene del alfa con pérdida cero, unos 21 MB. Con alfa con pérdida baja a 7 MB pero se ven bandas en las sombras, así que se queda como está. Solo lo usan navegadores sin AVIF.
+
+## Rendimiento y cola de render (2026-12-04)
+- Lighthouse (servidor local que sirve el código tal cual, como GitHub Pages):
+  - Celular: rendimiento 53–56 → 63–68.
+  - Escritorio: 47–57 → 63–76.
+  - Accesibilidad y buenas prácticas en 100.
+  - SEO en 54 solo por `noindex`; quitarlo al publicar en el dominio real.
+- axe-core (reglas WCAG 2.2 AA, en lugar de WAVE): 0 errores en claro, oscuro y celular, medido con los colores finales.
+- Técnicas aplicadas:
+  - three.js, el escudo y las escenas se cargan con `import()` cuando el navegador queda libre.
+  - `HERO` vive en `js/hero.js` para no cargar three.js antes de tiempo.
+  - Sin GPU real (SwiftShader, llvmpipe) se queda el escudo SVG.
+  - Los shaders se compilan con `compileAsync`.
+  - El PMREM del escudo se calcula en una tarea aparte.
+  - `scroll.js` no recalcula los timelines lejanos.
+  - La fuente de Google carga sin bloquear el pintado y la imagen LCP lleva `fetchpriority="high"`.
+- El costo que queda: compilar el PMREM, cerca de 1 s en celular simulado. Se podría guardar ya calculado.
+- Cola en la MSI: tarea programada `defy-render` que corre `render-hidden.ps1` sin ventana; no depende de SSH. Log en `renders\chain.log`.
+- FortiGate y Nutanix completos (4 variantes cada uno). Aruba en render.

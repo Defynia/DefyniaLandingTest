@@ -2,7 +2,7 @@
 // que las revierte al cambiar de breakpoint o de preferencia de movimiento.
 import { animate, createDrawable, createTimeline, onScroll, stagger, splitText, utils } from 'animejs';
 import { scrub, track } from './scroll.js';
-import { HERO } from './three/ShieldHero.js';
+import { HERO } from './hero.js';
 import sceneDefs from './scenes/index.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);

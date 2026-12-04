@@ -5,19 +5,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { animate } from 'animejs';
 import { track } from '../scroll.js';
+import { HERO } from '../hero.js';
 
 const { clamp, lerp } = THREE.MathUtils;
 const ss = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
 const outBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 
-export const HERO = {
-  still: 0.05,
-  morph: [0.05, 0.4],
-  brand: [0.01, 0.12],
-  what: [0.4, 0.5],
-  sectors: [[0.5, 0.6], [0.6, 0.7], [0.7, 0.8]],
-  products: 0.82,
-};
 
 const MARGIN = 0.07;
 const SHIELD_S = 0.01;
@@ -180,10 +173,7 @@ export function mountShield(stage, { mobile, pointer }) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  pmrem.dispose();
-  scene.environment = envRT.texture;
+  let envRT = null;
   const key = new THREE.DirectionalLight(0xffffff, 1.5);
   key.position.set(3, 5, 6);
   const rim = new THREE.DirectionalLight(0xd9ccff, 1.4);
@@ -220,7 +210,7 @@ export function mountShield(stage, { mobile, pointer }) {
   const loader = new SVGLoader();
   const url = (f) => new URL(`../../assets/${f}`, import.meta.url).href;
 
-  Promise.all([loader.loadAsync(url('wordmark.svg')), loader.loadAsync(url('logo-shield.svg'))]).then(([word, shield]) => {
+  Promise.all([loader.loadAsync(url('wordmark.svg')), loader.loadAsync(url('logo-shield.svg'))]).then(async ([word, shield]) => {
     if (state.disposed) return;
     const build = (data, scale, target, transparent) => {
       const all = new THREE.Box3();
@@ -255,12 +245,24 @@ export function mountShield(stage, { mobile, pointer }) {
       m.userData.target = g.pieces.reduce((v, pid) => v.add(pieces[pid].userData.home), new THREE.Vector3()).divideScalar(g.pieces.length);
     }
     if (!lite) points = buildParticles();
-    stage.prepend(renderer.domElement);
-    stage.dataset.state = 'ready';
+    await new Promise((r) => setTimeout(r));
+    if (state.disposed) return;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    pmrem.dispose();
+    scene.environment = envRT.texture;
+    await new Promise((r) => setTimeout(r));
+    if (state.disposed) return;
     resize();
     paintTheme();
-    animate(state, { intro: [0, 1], duration: 2200, ease: 'out(4)', delay: 200 });
-    loop();
+    return renderer.compileAsync(scene, camera).then(() => {
+      if (state.disposed) return;
+      stage.prepend(renderer.domElement);
+      stage.dataset.state = 'ready';
+      resize();
+      animate(state, { intro: [0, 1], duration: 2200, ease: 'out(4)', delay: 200 });
+      loop();
+    });
   }).catch((err) => console.warn('[defynia] No se pudo cargar el wordmark o el escudo.', err));
 
   function buildParticles() {
@@ -428,7 +430,7 @@ export function mountShield(stage, { mobile, pointer }) {
     materials.forEach((m) => m.dispose());
     if (points) { points.geometry.dispose(); points.material.dispose(); }
     blob.geometry.dispose(); blob.material.dispose(); blobTex.dispose();
-    envRT.dispose();
+    envRT?.dispose();
     renderer.dispose();
     renderer.domElement.remove();
     delete stage.dataset.state;

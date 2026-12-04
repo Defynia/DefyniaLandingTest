@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter: respaldo de SF Pro fuera de Apple (en iPhone/Mac se usa SF Pro del sistema). Outfit: solo el wordmark. -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/main.css">
 <script>
   // Tema: el del sistema por defecto; si la persona eligió uno con el interruptor, se respeta (antes de pintar).
@@ -98,7 +99,7 @@
   <span class="hero__anchor hero__anchor--sectors" id="sectores" aria-hidden="true"></span>
   <div class="hero__pin">
     <div class="hero__stage" aria-hidden="true">
-      <img class="hero__shield-fallback" src="assets/logo-shield.svg" alt="" width="390" height="386">
+      <img class="hero__shield-fallback" fetchpriority="high" src="assets/logo-shield.svg" alt="" width="390" height="386">
     </div>
 
     <h1 class="hero__brand" id="hero-title">
