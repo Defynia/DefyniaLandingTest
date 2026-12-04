@@ -239,3 +239,11 @@ Server local: `python -m http.server 8765 --bind 127.0.0.1` desde `LandingDefyV2
 - El costo que queda: compilar el PMREM, cerca de 1 s en celular simulado. Se podría guardar ya calculado.
 - Cola en la MSI: tarea programada `defy-render` que corre `render-hidden.ps1` sin ventana; no depende de SSH. Log en `renders\chain.log`.
 - FortiGate y Nutanix completos (4 variantes cada uno). Aruba en render.
+
+## Cierre (2026-12-04, commit dadfdd3)
+
+- Renders terminados: FortiGate, Nutanix y Aruba con sus 4 variantes, publicados.
+- Limpieza: fuera el sistema GLB (SceneManager, ModelLoader, Choreo, Labels, Lighting, CameraController, js/scenes, assets/models, scripts de exportación), scripts de capturas sueltos, docs de la auditoría descartada y escenas .blend viejas (quedan aruba_v003, fortigate-400f_v006, nutanix-nx_v001). Los pasos de los textos están en `data-steps` del HTML.
+- Antes de publicar: aviso de privacidad, `npm run build` con `SITE_URL` genera dist para Hostinger (SEO, robots, sitemap, .htaccess, contacto.php) y lista los pendientes.
+- Pruebas: smoke 40/40, axe 0 violaciones (index y aviso, claro/oscuro/celular).
+- Falta de defynia: correo/teléfono/ciudad, datos legales del aviso, SITE_URL, Security Compute Rating, modelo de Nutanix, revisión de textos. Captcha y límite por IP al subir a Hostinger.
