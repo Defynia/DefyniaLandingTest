@@ -2,6 +2,8 @@
 // Mientras el sitio no esté en el servidor, <form data-enabled="false"> valida pero no envía (ver PLAN.md).
 // La validación real está en el servidor; esta solo ayuda a la persona a corregir antes de enviar.
 
+import { createLayout } from 'animejs';
+
 const MESSAGES = {
   valueMissing: 'Este dato es necesario.',
   typeMismatch: 'Escribe un correo válido, p. ej. nombre@empresa.com.',
@@ -43,7 +45,12 @@ export function contactForm() {
   const status = form.querySelector('.form__status');
   const button = form.querySelector('button[type="submit"]');
   const inputs = [...form.querySelectorAll('.field input, .field select, .field textarea')];
-  const say = (text, kind = '') => { status.textContent = text; status.dataset.kind = kind; };
+  const layout = createLayout(form.querySelector('.form__foot'));
+  const say = (text, kind = '') => {
+    const write = () => { status.textContent = text; status.dataset.kind = kind; };
+    if (document.documentElement.classList.contains('reduce-motion')) return write();
+    layout.update(write, { duration: 450, ease: 'out(3)' });
+  };
 
   if (form.dataset.enabled === 'true') loadTurnstile(form);
 

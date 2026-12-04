@@ -7,7 +7,7 @@
 | `fortinet` | Hardware | Modelo procedural (`js/scenes/FortinetScene.js`) | **Formato sí, marca no.** Proporciones y puertos de la serie FortiGate 60F, sin logotipos. Interior ilustrativo. |
 | `aruba` | Hardware | Modelo procedural (`js/scenes/ArubaScene.js`) | **Formato sí, marca no.** Proporciones y puertos de la serie AP-510 (AP-515), sin logotipos. Interior ilustrativo. |
 | `sentinelone` | Software → conceptual | Procedural | No aplica: SentinelOne no fabrica hardware. |
-| `veeam` | Software → conceptual | Procedural | No aplica: Veeam no fabrica hardware. |
+| `veeam` | Software | Sin modelo: diagrama SVG en `index.html` (`js/layers.js`) | No aplica |
 | `vulnerabilities` | Conceptual | Procedural | No aplica. |
 
 La página lo dice en el pie de cada escena: «Modelo 3D ilustrativo, sin marcas del fabricante» o «Representación 3D conceptual».

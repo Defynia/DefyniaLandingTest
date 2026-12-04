@@ -1,0 +1,24 @@
+LINKS PARA INFO (actualizado 2026-12-03)
+Ya bajé por mi cuenta el datasheet del FortiGate 400F, el QuickSpecs del AP 730 y un spec sheet de Nutanix.
+Las fichas están en tools/blender/refs/<producto>/ficha.md.
+Solo falta lo de abajo. Guarda las fotos en tools/blender/refs/<producto>/ (no se suben a git ni se publican).
+
+1. FORTINET FORTIGATE 400F
+   - Fotos del interior (para modelar la placa, el NP7 y el CP9): busca en Google Imágenes "FortiGate 400F inside" o "teardown".
+   - Foto de la parte trasera (fuentes de poder).
+   - La tabla "Security Compute Rating" (las cifras 9x, 7x y 4x) de
+     https://www.fortinet.com/products/next-generation-firewall/mid-range
+     porque no viene en el datasheet.
+
+2. HPE ARUBA
+   - AP 730 (AP-735): fotos del frente, la parte trasera y en 3/4. Las medidas ya las tengo.
+   - Switch CX 6300 (modelo de 48 puertos PoE): datasheet o QuickSpecs, y fotos del frente y en 3/4.
+     hpe.com no me responde. Busca "HPE Aruba Networking CX 6300 Switch Series QuickSpecs" en support.hpe.com.
+   - Una captura de la consola Aruba Central (solo referencia).
+
+3. NUTANIX
+   - ¿Qué modelo y generación venden? (por ejemplo NX-3060-G8 o NX-1065-G8). Tengo specs de la G6.
+   - Fotos del chasis: el frente con discos, la parte trasera con los 4 nodos y un nodo fuera.
+
+4. VEEAM
+   - Confírmame si ofrecen repositorio inmutable (Hardened Repository) y SureBackup, para mencionarlos en el texto.

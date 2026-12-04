@@ -122,8 +122,6 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
     await check(`${label}: el capítulo #${id} monta su modelo GLB`, async () => {
       await page.evaluate((id) => { const s = document.getElementById(id); scrollTo({ top: s.getBoundingClientRect().top + scrollY + 0.5 * (s.offsetHeight - innerHeight), behavior: 'instant' }); }, id);
       await page.waitForSelector(`#${id} .stage[data-state="ready"]`, { timeout: 10000 });
-      const note = await page.$eval(`#${id} [data-model-note]`, (e) => e.textContent);
-      assert.match(note, /^Modelo 3D (ilustrativo|conceptual), /, `pie del modelo: "${note}"`);
     });
   }
 

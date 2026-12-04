@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>defynia — Diseñamos, instalamos y operamos la tecnología de tu empresa</title>
 <meta name="description" content="defynia diseña, instala y opera la red, los equipos y los datos de tu empresa con Fortinet, HPE Aruba Networking, Nutanix y Veeam. Para gobierno, finanzas, industria y retail.">
+<meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -49,7 +50,7 @@
       <img src="assets/logo-shield.svg" width="18" height="18" alt="">
       <span>defynia</span>
     </a>
-    <nav aria-label="Principal">
+    <nav class="nav__menu" id="nav-menu" aria-label="Principal">
       <ul class="nav__links" id="nav-links">
         <li><a href="#que-hacemos">Qué hacemos</a></li>
         <li><a href="#sectores">Sectores</a></li>
@@ -57,15 +58,36 @@
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
+      <div class="nav__extra">
+        <ul class="nav__brands">
+          <li><a href="#red">Fortinet</a></li>
+          <li><a href="#aruba">Aruba</a></li>
+          <li><a href="#nutanix">Nutanix</a></li>
+          <li><a href="#datos">Veeam</a></li>
+        </ul>
+        <div class="nav__theme">
+          <span id="theme-label">Tema</span>
+          <div class="seg" role="radiogroup" aria-labelledby="theme-label">
+            <button type="button" role="radio" data-theme-set="light">Claro</button>
+            <button type="button" role="radio" data-theme-set="dark">Oscuro</button>
+            <button type="button" role="radio" data-theme-set="system">Sistema</button>
+          </div>
+        </div>
+        <div class="nav__cta">
+          <a class="btn btn--block" href="#contacto">Pedir diagnóstico</a>
+          <p class="nav__contact"><a data-menu-channel="email" hidden></a><a data-menu-channel="whatsapp" target="_blank" rel="noopener" hidden>WhatsApp</a></p>
+        </div>
+      </div>
     </nav>
     <div class="nav__end">
       <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro">
         <span class="theme-switch__thumb" aria-hidden="true"></span>
       </button>
       <a class="btn btn--sm" href="#contacto">Diagnóstico</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span></button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span></button>
     </div>
   </div>
+  <span class="nav__progress" aria-hidden="true"></span>
 </header>
 
 <main id="contenido">
@@ -83,6 +105,11 @@
       <span class="hero__word" data-split-chars>defynia</span>
       <span class="sr-only">: diseñamos, instalamos y operamos la tecnología de tu empresa</span>
     </h1>
+    <p class="hero__tagline">Redes, seguridad y datos para tu empresa.</p>
+    <a class="scroll-cue" href="#que-hacemos" aria-label="Ir al contenido: qué hace defynia">
+      <span class="scroll-cue__text"><span class="only-touch">Desliza</span><span class="only-fine">Haz scroll</span> para descubrir</span>
+      <span class="scroll-cue__line" aria-hidden="true"><span></span></span>
+    </a>
 
     <p class="hero__what" aria-hidden="true">Diseñamos, instalamos y operamos<br> la tecnología de tu empresa.</p>
 
@@ -117,7 +144,7 @@
 <!-- ═════════ PRODUCTOS: cada uno con su recorrido de cámara (js/scenes/*) ═════════ -->
 <div class="products" id="soluciones">
 
-  <section class="chapter" id="red" data-scene="fortinet" aria-labelledby="red-title">
+  <section class="chapter" id="red" data-scene="fortinet" data-sequence="fortinet" aria-labelledby="red-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="red-title">FortiGate</h2>
@@ -131,7 +158,7 @@
         <li><h3>9× más rendimiento de firewall.*</h3><p>Además, 7× en VPN IPsec y 4× en inspección de tráfico cifrado. El CP9 se encarga de revisar el contenido.</p></li>
         <li><h3>Lo operamos por ti.</h3><p>Instalación, políticas, actualizaciones y monitoreo continuo de cada sede.</p></li>
       </ol>
-      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span> *Según Fortinet (Security Compute Rating): promedio de la gama media FortiGate frente a equipos de precio similar.</p>
+      <p class="chapter__note">*Según Fortinet (Security Compute Rating): promedio de la gama media FortiGate frente a equipos de precio similar.</p>
     </div>
   </section>
 
@@ -143,17 +170,32 @@
         <a class="link-more" href="#contacto">Cotizar</a>
       </header>
       <div class="stage" aria-hidden="true"></div>
+      <div class="layer" aria-hidden="true" data-layer="clearpass">
+        <p class="layer__title">ClearPass</p>
+        <ul class="layer__rows">
+          <li class="cp-row"><span class="cp-dev"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19H22"/></svg>Laptop<small>Empleado</small></span><svg class="cp-line" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 4H98" vector-effect="non-scaling-stroke"/></svg><span class="chip chip--ok">Permitido</span></li>
+          <li class="cp-row"><span class="cp-dev"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18H13"/></svg>Celular<small>Visitante</small></span><svg class="cp-line" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 4H98" vector-effect="non-scaling-stroke"/></svg><span class="chip">Invitado</span></li>
+          <li class="cp-row"><span class="cp-dev"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="9" rx="2"/><path d="M16 10L21 8V15L16 13"/><path d="M8 16V20H12"/></svg>Cámara IoT<small>Sin perfil</small></span><svg class="cp-line" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 4H98" vector-effect="non-scaling-stroke"/></svg><span class="chip chip--bad">Cuarentena</span></li>
+        </ul>
+        <p class="layer__foot">Cada dispositivo recibe su política al conectarse.</p>
+      </div>
+      <div class="layer" aria-hidden="true" data-layer="central">
+        <p class="layer__title">Aruba Central</p>
+        <svg class="ct-chart" viewBox="0 0 300 90" preserveAspectRatio="none"><path class="ct-base" d="M0 89H300" vector-effect="non-scaling-stroke"/><path class="ct-line" d="M0 60L25 56L50 62L75 54L100 58L125 52L150 57L175 24L200 50L225 55L250 51L275 54L300 50" vector-effect="non-scaling-stroke"/></svg>
+        <div class="ct-alert"><span class="ct-dot"></span><p><b>Interferencia en 5 GHz</b>Sugerencia: cambiar de canal en el AP de la sala 2.</p></div>
+        <p class="layer__foot">Ejemplo ilustrativo.</p>
+      </div>
       <ol class="captions">
         <li><h3>Wi-Fi 7.</h3><p>Access points de la serie 730 con tres radios (2.4, 5 y 6 GHz) y hasta 9.3 Gbps combinados.*</p></li>
         <li><h3>Switch CX.</h3><p>Se apilan hasta 10 equipos y alimentan por PoE a access points, cámaras y teléfonos.</p></li>
         <li><h3>Zero Trust.</h3><p>ClearPass identifica a cada usuario y dispositivo antes de dejarlo entrar a la red.</p></li>
         <li><h3>AIOps.</h3><p>Aruba Central detecta anomalías y te dice cómo corregirlas antes de que las notes.</p></li>
       </ol>
-      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span> *Dato de HPE Aruba Networking para la serie 730.</p>
+      <p class="chapter__note">*Dato de HPE Aruba Networking para la serie 730.</p>
     </div>
   </section>
 
-  <section class="chapter" id="nutanix" data-scene="nutanix" aria-labelledby="nutanix-title">
+  <section class="chapter" id="nutanix" data-scene="nutanix" data-sequence="nutanix" aria-labelledby="nutanix-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="nutanix-title">Nutanix</h2>
@@ -161,31 +203,85 @@
         <a class="link-more" href="#contacto">Cotizar</a>
       </header>
       <div class="stage" aria-hidden="true"></div>
+      <div class="layer" aria-hidden="true" data-layer="prism">
+        <p class="layer__title">Prism</p>
+        <div class="pr-nodes"><span>Nodo 1</span><span>Nodo 2</span><span>Nodo 3</span><span>Nodo 4</span></div>
+        <div class="pr-store"><i></i><i></i><i></i><i></i></div>
+        <p class="pr-cap"><b data-scramble="0.8">1 clúster</b> · almacenamiento compartido entre los 4 nodos</p>
+      </div>
       <ol class="captions">
         <li><h3>Todo en un chasis.</h3><p>La hiperconvergencia junta cómputo, almacenamiento y red en un equipo de 2U con 4 nodos.</p></li>
         <li><h3>Almacenamiento distribuido.</h3><p>Los discos de todos los nodos trabajan como uno solo, sin un arreglo de almacenamiento aparte.</p></li>
         <li><h3>Crece nodo por nodo.</h3><p>Cada nodo trae sus procesadores y su memoria. Para crecer, agregas otro.</p></li>
         <li><h3>Una sola consola.</h3><p>La red viene integrada en cada nodo y Prism administra todo desde un solo lugar.</p></li>
       </ol>
-      <p class="chapter__note"><span data-model-note>Modelo 3D ilustrativo.</span></p>
     </div>
   </section>
 
-  <section class="chapter" id="datos" data-scene="veeam" aria-labelledby="data-title">
+  <section class="chapter" id="datos" data-scene="veeam" data-stage="diagram" aria-labelledby="data-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="data-title">Veeam</h2>
         <p class="chapter__sub">Tus datos siempre se pueden recuperar.</p>
         <a class="link-more" href="#contacto">Cotizar</a>
       </header>
-      <div class="stage" aria-hidden="true"></div>
+      <div class="stage stage--diagram" aria-hidden="true" data-layer="veeam">
+        <div class="diagram-area">
+          <div class="diagram">
+            <svg viewBox="0 0 640 440">
+              <g class="dg-rails">
+                <path d="M165 190C230 190 220 100 260 100"/>
+                <path d="M380 100H500"/>
+                <path d="M320 142V288"/>
+                <path d="M260 330C205 330 165 305 150 270"/>
+              </g>
+              <g class="dg-flow">
+                <path class="dg-path" d="M165 190C230 190 220 100 260 100"/>
+                <path class="dg-path" d="M380 100H500"/>
+                <path class="dg-path" d="M320 142V288"/>
+                <path class="dg-path dg-path--ok" d="M260 330C205 330 165 305 150 270"/>
+              </g>
+              <g class="dg-node" data-node="prod">
+                <rect x="45" y="150" width="120" height="120" rx="16"/>
+                <g class="dg-icon"><rect x="75" y="178" width="60" height="16" rx="4"/><rect x="75" y="202" width="60" height="16" rx="4"/><rect x="75" y="226" width="60" height="16" rx="4"/><circle class="dg-led" cx="125" cy="186" r="2.5"/><circle class="dg-led" cx="125" cy="210" r="2.5"/><circle class="dg-led" cx="125" cy="234" r="2.5"/></g>
+              </g>
+              <g class="dg-node" data-node="local">
+                <rect x="260" y="58" width="120" height="84" rx="16"/>
+                <g class="dg-icon"><ellipse cx="320" cy="84" rx="26" ry="8"/><path d="M294 84V114C294 118 306 122 320 122S346 118 346 114V84"/><path d="M294 99C294 103 306 107 320 107S346 103 346 99"/></g>
+              </g>
+              <g class="dg-node" data-node="offsite">
+                <rect x="500" y="58" width="120" height="84" rx="16"/>
+                <g class="dg-icon"><path d="M541 118H578C587 118 594 111 594 103C594 95 588 89 580 88C578 79 570 72 560 72C551 72 543 78 541 87C533 87 526 94 526 102C526 111 533 118 541 118Z"/></g>
+              </g>
+              <g class="dg-node" data-node="vault">
+                <rect x="260" y="288" width="120" height="84" rx="16"/>
+                <g class="dg-icon dg-lock"><path class="dg-shackle" d="M309 322V312C309 306 314 301 320 301S331 306 331 312V322"/><rect x="302" y="322" width="36" height="28" rx="6"/></g>
+              </g>
+              <g class="dg-packets">
+                <circle r="4"/><circle r="4"/><circle r="4"/>
+                <circle r="4"/><circle r="4"/><circle r="4"/>
+                <circle class="dg-ok" r="4"/><circle class="dg-ok" r="4"/><circle class="dg-ok" r="4"/>
+              </g>
+              <g class="dg-check">
+                <circle cx="160" cy="150" r="18"/>
+                <path d="M151 150L157.5 156.5L169 144"/>
+              </g>
+            </svg>
+            <span class="dg-label" style="--x:105;--y:296">Sitio principal</span>
+            <span class="dg-label" style="--x:320;--y:38">Copia local</span>
+            <span class="dg-label" style="--x:560;--y:38">Copia externa</span>
+            <span class="dg-label" style="--x:320;--y:398">Copia inmutable</span>
+            <span class="dg-label dg-label--ok" style="--x:160;--y:112" data-scramble="0.86">0 errores</span>
+          </div>
+        </div>
+      </div>
       <ol class="captions">
         <li><h3>Respalda.</h3><p>Copias automáticas de tus servidores y de Microsoft 365, sin detener la operación.</p></li>
         <li><h3>Replica.</h3><p>Una copia viaja fuera del sitio. Si pierdes el edificio, no pierdes tus datos.</p></li>
         <li><h3>Inmutable.</h3><p>Nadie, ni siquiera un ransomware, puede alterar o borrar tus respaldos.</p></li>
         <li><h3>Recupera.</h3><p>Probamos cada restauración. 3 copias, 2 medios, 1 fuera del sitio, 1 inmutable y 0 errores.</p></li>
       </ol>
-      <p class="chapter__note"><span data-model-note>Representación conceptual con servidores genéricos.</span></p>
+      <p class="chapter__note">Representación conceptual de la regla 3-2-1-1-0 de Veeam.</p>
     </div>
   </section>
 </div>
@@ -231,6 +327,7 @@
 <section class="section section--alt" id="proceso" aria-labelledby="process-title">
   <div class="wrap">
     <h2 class="section__title" id="process-title" data-reveal>Así trabajamos.</h2>
+    <svg class="steps__line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4H996" vector-effect="non-scaling-stroke"/></svg>
     <ol class="steps">
       <li data-reveal><span class="steps__n">1</span><h3>Evaluamos.</h3><p>Revisamos tu red, tus equipos, tus respaldos y lo que está expuesto.</p></li>
       <li data-reveal><span class="steps__n">2</span><h3>Diseñamos.</h3><p>Elegimos la combinación de marcas que necesita tu operación. Ni más, ni menos.</p></li>
@@ -303,7 +400,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p class="footer__note">Fortinet, FortiGate, HPE Aruba Networking, Nutanix, Veeam y SentinelOne son marcas de sus respectivos dueños. Los modelos 3D son ilustrativos.</p>
+    <p class="footer__note">Fortinet, FortiGate, HPE Aruba Networking, Nutanix, Veeam y SentinelOne son marcas de sus respectivos dueños.</p>
     <div class="footer__row">
       <span>© 2026 defynia</span>
       <ul class="footer__links">

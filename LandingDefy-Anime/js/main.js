@@ -7,6 +7,7 @@ import { mountShield } from './three/ShieldHero.js';
 import sceneDefs from './scenes/index.js';
 import { themeSwitch, navMenu, contactLinks } from './interactions.js';
 import { contactForm } from './form.js';
+import { layers } from './layers.js';
 
 themeSwitch();
 navMenu();
@@ -33,10 +34,12 @@ createScope({
     scenes.hero(splits),
     mountShield(document.querySelector('.hero__stage'), { mobile, pointer }),
     mountProductScenes({ mobile }, sceneDefs),
+    scenes.pinProgress(),
+    layers(),
   ];
   scenes.chapters();
   scenes.contact(splits);
-  scenes.reveals();
+  scenes.reveals(splits);
 
   return () => {
     cleanups.forEach((fn) => fn && fn());

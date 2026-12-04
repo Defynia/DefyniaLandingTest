@@ -8,6 +8,7 @@ import { setupLighting } from './Lighting.js';
 import { CameraController } from './CameraController.js';
 import { Choreo } from './Choreo.js';
 import { Labels } from './Labels.js';
+import { SequenceStage } from '../sequence.js';
 
 
 class ProductStage {
@@ -49,7 +50,6 @@ class ProductStage {
     this.choreo = new Choreo(this.model, def);
     this.cam = new CameraController(this.camera, { radius: this.model.radius, zoom: ctx.mobile ? 1.25 : 1 });
     this.labels = new Labels(stage, this.model.parts);
-    this.setCaption();
 
     stage.prepend(canvas);
     this.ro = new ResizeObserver(() => this.resize());
@@ -58,11 +58,6 @@ class ProductStage {
     this.ready = true;
     stage.dataset.state = 'ready';
     this.draw();
-  }
-
-  setCaption() {
-    const note = this.stage.closest('.chapter')?.querySelector('[data-model-note]');
-    if (note) note.textContent = `Modelo 3D${this.model.credit ? ` ${this.model.credit}` : ''}.`;
   }
 
   resize() {
@@ -128,7 +123,7 @@ class ProductStage {
  */
 export function mountProductScenes(ctx, defs) {
   const offs = [];
-  document.querySelectorAll('.chapter[data-scene]').forEach((chapter) => {
+  document.querySelectorAll('.chapter[data-scene]:not([data-stage="diagram"])').forEach((chapter) => {
     const def = defs[chapter.dataset.scene];
     const stage = chapter.querySelector('.stage');
     if (!def || !stage) return;
@@ -145,10 +140,14 @@ export function mountProductScenes(ctx, defs) {
 
     // Carga diferida: la escena existe solo mientras el capítulo está cerca del viewport.
     const io = new IntersectionObserver(([entry]) => {
+      const start = (view) => { state.view = view; view.setProgress(state.p, true); return view.mount(); };
       if (entry.isIntersecting && !state.view) {
-        state.view = new ProductStage(stage, def, ctx);
-        state.view.setProgress(state.p, true);
-        state.view.mount();
+        if (!chapter.dataset.sequence) start(new ProductStage(stage, def, ctx));
+        else start(new SequenceStage(stage, chapter.dataset.sequence, ctx)).then((ok) => {
+          if (ok || !(state.view instanceof SequenceStage)) return;
+          state.view.dispose();
+          start(new ProductStage(stage, def, ctx));
+        });
       } else if (!entry.isIntersecting && state.view) {
         state.view.dispose();
         state.view = null;

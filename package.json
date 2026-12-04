@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite --config LandingDefy-Anime/vite.config.mjs",
+    "build": "vite build --config LandingDefy-Anime/vite.config.mjs",
+    "preview": "vite preview --config LandingDefy-Anime/vite.config.mjs"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,9 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "opentype.js": "^2.0.0",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
   }
 }

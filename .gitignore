@@ -11,6 +11,23 @@ skills-lock.json
 node_modules/.bin/
 node_modules/playwright/
 node_modules/playwright-core/
+node_modules/vite/
+node_modules/rolldown/
+node_modules/@rolldown/
+node_modules/@oxc-project/
+node_modules/lightningcss/
+node_modules/lightningcss-win32-x64-msvc/
+node_modules/postcss/
+node_modules/nanoid/
+node_modules/picocolors/
+node_modules/picomatch/
+node_modules/source-map-js/
+node_modules/tinyglobby/
+node_modules/fdir/
+node_modules/detect-libc/
+node_modules/napi-windows-process-start-time/
+node_modules/opentype.js/
+LandingDefy-Anime/dist/
 
 # Sistema
 .DS_Store
@@ -20,3 +37,13 @@ Thumbs.db
 
 # Documento interno de requerimientos
 LandingDefy-RequetimientosMane/*.pdf
+
+# Referencias de modelado (fotos y PDFs de fabricantes): no se publican
+LandingDefy-Anime/tools/blender/refs/**/*.jpg
+LandingDefy-Anime/tools/blender/refs/**/*.webp
+LandingDefy-Anime/tools/blender/refs/**/*.png
+LandingDefy-Anime/tools/blender/refs/**/*.pdf
+LandingDefy-Anime/tools/blender/refs/**/*.avif
+LandingDefy-Anime/tools/blender/renders/
+LandingDefy-Anime/tools/blender/textures/
+__pycache__/

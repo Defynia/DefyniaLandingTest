@@ -1,37 +1,84 @@
 // Interacciones sin animación de scroll: tema, menú en celular y enlaces de contacto.
 
-/**
- * Interruptor de tema. Por defecto manda el sistema (prefers-color-scheme); al usarlo, la elección se guarda
- * en localStorage y el <head> la aplica antes de pintar. Mientras no haya elección, sigue los cambios del sistema.
- */
+import { animate, stagger } from 'animejs';
+
 export function themeSwitch() {
   const btn = document.querySelector('.theme-switch');
+  const seg = document.querySelectorAll('[data-theme-set]');
   const root = document.documentElement;
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const effective = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
-  const paint = () => btn.setAttribute('aria-checked', String(effective() === 'dark'));
-  btn.addEventListener('click', () => {
-    const next = effective() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('defy-theme', next); } catch { /* modo privado: solo dura esta visita */ }
+  const paint = () => {
+    btn.setAttribute('aria-checked', String(effective() === 'dark'));
+    const chosen = root.dataset.theme || 'system';
+    seg.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeSet === chosen)));
+  };
+  const set = (theme) => {
+    if (theme === 'system') delete root.dataset.theme;
+    else root.dataset.theme = theme;
+    try { theme === 'system' ? localStorage.removeItem('defy-theme') : localStorage.setItem('defy-theme', theme); } catch {}
     paint();
-  });
+    dispatchEvent(new Event('defy-theme'));
+  };
+  btn.addEventListener('click', () => set(effective() === 'dark' ? 'light' : 'dark'));
+  seg.forEach((b) => b.addEventListener('click', () => set(b.dataset.themeSet)));
   mq.addEventListener('change', paint);
   paint();
 }
 
-/** Menú en celular: abre y cierra la lista de secciones; se cierra al elegir una o con Escape. */
 export function navMenu() {
   const nav = document.getElementById('nav');
   const btn = nav.querySelector('.nav__toggle');
-  const set = (open) => {
-    nav.classList.toggle('is-open', open);
+  const menu = nav.querySelector('.nav__menu');
+  const items = () => menu.querySelectorAll('.nav__links li, .nav__extra > *');
+  const outside = document.querySelectorAll('main, footer, .skip');
+  const desktop = matchMedia('(min-width: 834px)');
+  const reduced = () => document.documentElement.classList.contains('reduce-motion');
+  let anim = [];
+
+  const set = (open, { instant = false, focus = true } = {}) => {
+    if (open === nav.classList.contains('is-open')) return;
+    anim.forEach((a) => a.revert());
+    anim = [];
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    outside.forEach((el) => { el.inert = open; });
+    if (open) {
+      nav.classList.add('is-open');
+      if (!instant) {
+        anim = reduced()
+          ? [animate(menu, { opacity: [0, 1], duration: 200, ease: 'linear' })]
+          : [
+              animate(menu, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], duration: 380, ease: 'out(3)' }),
+              animate(items(), { opacity: [0, 1], y: [-8, 0], duration: 360, delay: stagger(35, { start: 80 }), ease: 'out(3)' }),
+            ];
+      }
+      if (focus) menu.querySelector('a').focus({ preventScroll: true });
+      return;
+    }
+    const done = () => { nav.classList.remove('is-open'); anim.forEach((a) => a.revert()); anim = []; };
+    if (instant) return done();
+    anim = reduced()
+      ? [animate(menu, { opacity: [1, 0], duration: 160, ease: 'linear', onComplete: done })]
+      : [
+          animate([...items()].reverse(), { opacity: [1, 0], y: [0, -6], duration: 160, delay: stagger(15), ease: 'in(2)' }),
+          animate(menu, { clipPath: ['inset(0 0 0% 0)', 'inset(0 0 100% 0)'], duration: 240, delay: 40, ease: 'in(3)', onComplete: done }),
+        ];
+    if (focus) btn.focus();
   };
+
   btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', () => set(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+  menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!nav.classList.contains('is-open')) return;
+    e.preventDefault();
+    set(false, { instant: true, focus: false });
+    const target = document.querySelector(a.getAttribute('href'));
+    target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) set(false); });
+  desktop.addEventListener('change', (e) => { if (e.matches) set(false, { instant: true, focus: false }); });
 }
 
 /**
@@ -44,12 +91,14 @@ export function contactLinks() {
   const email = sec.dataset.email.trim();
   const phone = sec.dataset.phone.trim();
   if (email) {
+    menuLink('email', `mailto:${email}`, email);
     show(sec, 'email', `mailto:${email}?subject=${encodeURIComponent('Solicitud de diagnóstico de seguridad')}`);
     setChannel(sec, 'email', email, `mailto:${email}`);
   }
   if (phone) {
     const digits = phone.replace(/\D/g, '');
     show(sec, 'whatsapp', `https://wa.me/${digits}`);
+    menuLink('whatsapp', `https://wa.me/${digits}`);
     setChannel(sec, 'phone', phone, `tel:+${digits}`);
   }
 }
@@ -66,4 +115,11 @@ function setChannel(sec, key, text, href) {
   a.href = href;
   a.textContent = text; // textContent: el dato nunca se interpreta como HTML
   dd.replaceChildren(a);
+}
+
+function menuLink(key, href, text) {
+  const a = document.querySelector(`[data-menu-channel="${key}"]`);
+  a.href = href;
+  if (text) a.textContent = text;
+  a.hidden = false;
 }
