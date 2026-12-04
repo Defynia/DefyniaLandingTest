@@ -10,12 +10,12 @@ Web B2B de defynia:
 |---|---|
 | Base | Copia de `LandingDefy/` (el original no se toca) |
 | Logo | `Defynia black@4x.png` → trazado a `assets/logo-shield.svg` (4 piezas, 98 % de coincidencia) → extruido en Three.js |
-| Modelos de producto | No hay modelos de marca utilizables (ver paso 2) → se modelan en **Blender 5.3** por script y se exportan a GLB, una pieza por objeto |
-| Animación | Three.js + Anime.js; `ExplodedView.js` mueve las piezas del GLB según el scroll |
+| Modelos de producto | No hay modelos de marca utilizables (ver paso 2) → se modelan en **Blender 5.3** por script a partir de fotos y datasheets |
+| Animación | Productos: secuencias de 200 cuadros renderizadas en Cycles (estilo comercial de Apple), en AVIF con respaldo WebP, que avanzan con el scroll. Three.js solo para el escudo del inicio. Anime.js para textos y transiciones |
 | Diseño | Tipografía de Apple: SF Pro del sistema en dispositivos Apple; en Windows y Android, **Inter** (SF Pro no se puede alojar en un sitio web por su licencia). Outfit solo en el wordmark. Valores de Apple: cuerpo 17 px/-0.022em, títulos 600, tarjetas con radio de 28 px, menú delgado y translúcido, enlaces «Cotizar ›». Sin cejas, sin marquesina, sin cuadrículas ni brillos de fondo |
 | Tema | Por defecto el del sistema; un **interruptor** en el menú lo cambia y la elección se guarda en `localStorage`. También se respetan `prefers-reduced-motion`, `prefers-reduced-transparency` y `prefers-contrast` |
 | Sectores | Gobierno · Finanzas · Industria/Retail |
-| Hosting | Hostinger (PHP). El formulario queda hecho pero **sin activar** hasta subirlo al servidor |
+| Hosting | Hostinger (PHP), con el build de Vite (`dist/`). GitHub Pages sirve el código fuente solo para revisión. El formulario queda hecho pero **sin activar** hasta subirlo al servidor |
 
 ## Estructura de la página
 
@@ -25,7 +25,7 @@ Web B2B de defynia:
    - **Sectores:** Gobierno, Finanzas e Industria y retail; cada uno ilumina su pieza del escudo.
    - **Productos:** el escudo se rearma y aparece «Con lo mejor de cada marca», con Fortinet, Aruba, Nutanix y Veeam como enlaces.
 2. **Menú:** Qué hacemos · Sectores · Soluciones · Servicios · Contacto, más el interruptor de tema. En celular, botón de menú.
-3. **Productos** (`js/scenes/*`: coreografía por producto con `Choreo.js`). A la izquierda el nombre, la frase y «Cotizar ›». A la derecha el producto, y abajo un texto que cambia en sincronía con la cámara:
+3. **Productos** (`js/products.js` + `js/sequence.js`, escenas en `tools/blender/*_anim.py`). A la izquierda el nombre, la frase y «Cotizar ›». A la derecha el producto, y abajo un texto que cambia en sincronía con la cámara:
    - **FortiGate:** el equipo → la cara de puertos → se va la cubierta y la cámara baja al **NP7** → NP7 + CP9 con las cifras *según Fortinet* → se rearma.
    - **HPE Aruba:**
      - Aparecen el AP y el switch.
@@ -33,14 +33,14 @@ Web B2B de defynia:
      - Gira: el AP se va, entra el switch y se abre.
      - Los dos se unen con el enlace verificado (Zero Trust) y queda la vista amplia (AIOps).
    - **Nutanix:** la cubierta se va al inicio → discos al frente → los 4 nodos salen por atrás → red → se rearma.
-   - **Veeam:** servidores genéricos de producción → repositorio → sitio alterno.
+   - **Veeam** (diagrama SVG, sin render): servidores genéricos de producción → repositorio → sitio alterno.
      - **Respaldo y réplica:** paquetes de datos viajan entre ellos.
      - **Inmutable:** un candado baja sobre el repositorio.
      - **Recuperación:** los datos regresan a producción con el sello de restauración probada.
 4. **Y cada equipo, protegido:** tarjetas de SentinelOne y Vulnerabilidades.
 5. **Nos encargamos de todo** (5 servicios + diagnóstico) · **Así trabajamos** (4 pasos) · **Todo en un solo lugar**.
 6. **Hablemos:** formulario (ver abajo).
-7. **Pie:** aviso de marcas registradas y de que los modelos son ilustrativos.
+7. **Pie:** aviso de marcas registradas y enlace al aviso de privacidad.
 
 ## Formulario de contacto (pendiente de integrar en Hostinger)
 
@@ -89,41 +89,37 @@ El código está terminado y probado (`contacto.php` + `js/form.js`). En el siti
    - HPE Aruba: sus "modelos 3D" son una app de visualización de 2016, sin archivos.
    - Sketchfab, CGTrader y TurboSquid: solo switches y racks genéricos de paga.
    - Decisión: todo se modela en Blender.
-3. [x] Modelar en Blender (`tools/blender/*.py`, sin interfaz) y exportar a GLB por piezas:
-   - `fortigate.py` → `fortinet/fortigate-400f.glb`
-   - `aruba.py` → `aruba/aruba-ap-cx.glb`
-   - `nutanix.py` → `nutanix/nutanix-nx-2u4n.glb`
-   - `veeam.py` → `veeam/veeam-321-vault.glb`
-   - Regenerar todo: `sh tools/blender/build-all.sh` (desde `LandingDefy-Anime/`).
-   - Cada pieza tiene un id estable (`np7`, `ap_cover`, `node1`, `pk_backup1`…) y las propiedades `explode` (dirección de separación o de viaje) y `label`. `js/scenes/*` las nombra en sus fotogramas clave.
+3. [x] Modelar en Blender (`tools/blender/<producto>_hd.py`) y animar la cámara por script (`<producto>_anim.py`), con el estudio compartido de `studio.py` y `anim.py`. Se renderizan 4 variantes por producto (escritorio/celular × claro/oscuro); el procedimiento está en el README.
 4. [x] Capítulos de Fortinet, Aruba, Nutanix y Veeam con los textos comerciales de cada marca y nota de fuente en las cifras.
 5. [x] Tarjetas de SentinelOne y Vulnerabilidades; menú en celular; tema claro/oscuro automático; rediseño tipográfico.
 6. [x] Formulario + `contacto.php` (sin activar), con pruebas.
 7. [x] Revisión en el navegador: escritorio, celular, tema oscuro y movimiento reducido.
 
+8. [x] Antes de publicar: aviso de privacidad, build para Hostinger (`npm run build` con `SITE_URL`), SEO de producción (sin `noindex`, `canonical`, `og:image`, `robots.txt`, `sitemap.xml`) y `.htaccess`.
+
 ### Pendientes / ideas
-- **Textos y medidas:**
-  - Que Defynia revise los textos de sectores y servicios.
-  - Verificar las medidas de los equipos contra los datasheets oficiales.
-- **Modelos:** son ilustrativos y sin logotipos. Para más realismo: texturas de carátula a partir de fotos oficiales, si la marca lo autoriza.
+- **Datos de defynia** (el build los lista al terminar):
+  - Correo y teléfono de ventas (`data-email`, `data-phone`, `data-city` en `#contacto`).
+  - Razón social, domicilio fiscal, proveedor de hospedaje y correo de privacidad en `aviso-de-privacidad.html`.
+  - Confirmar el Security Compute Rating 9×/7×/4× de FortiGate y el modelo de Nutanix.
+  - Revisar los textos de sectores y servicios.
+- **Formulario:** captcha y límite por IP se activan en el servidor (pasos de arriba).
+- **Rendimiento:** el respaldo WebP pesa 25–38 MB por variante clara; el entorno del escudo (PMREM) tarda ~1 s en celulares lentos.
 
 ## Pruebas
 
 ```bash
 # desde la raíz del repo
 python -m http.server 8765                                      # sitio
-node LandingDefy-Anime/tests/smoke.mjs <carpeta-capturas>       # navegador (Playwright headless): 42 pruebas
+node LandingDefy-Anime/tests/smoke.mjs <carpeta-capturas>       # navegador (Playwright headless): 40 pruebas
 node LandingDefy-Anime/tests/contacto.test.mjs                  # contacto.php con php -S: 19 pruebas
 ```
 
 - **`smoke.mjs`:** revisa escritorio (1440×900), celular (390×844), tema oscuro y movimiento reducido.
   - **Inicio:** solo el escudo y «defynia» al entrar (sin cejas ni marquesina); luego qué hacemos; cada sector solo en su tramo; se rearma con las marcas; el scroll hacia atrás da el mismo estado.
   - **Navegación:** los enlaces del menú y el botón de menú en celular.
-  - **Productos:** los 4 cargan su GLB, y en Aruba los textos siguen a la cámara: AP → switch → Zero Trust → AIOps.
+  - **Productos:** FortiGate, Aruba y Nutanix dibujan su secuencia, y en Aruba los textos siguen a la cámara: AP → switch → Zero Trust → AIOps.
   - **Formulario:** validación en línea, y no envía mientras está desactivado.
   - **Tema:** el oscuro del sistema da buen contraste, y el interruptor cambia a claro y lo recuerda al recargar.
   - **General:** sin scroll horizontal y sin errores de consola ni recursos rotos.
 - **`contacto.test.mjs`:** cubre método, envío válido, honeypot, correo inválido, sector fuera de la lista, 5 patrones de inyección, un texto normal que no debe dar falso positivo, inyección de cabeceras, límite por IP, límite global desde 5 países, que los intentos inválidos cuenten, captcha, configuración faltante y que la IP no se guarde en claro.
-- **Capturas para revisión visual:**
-  - `tests/chapter-shots.mjs <id> <carpeta> [progresos]`
-  - `tests/section-shots.mjs <carpeta> <ancho> <id[:offset]>…`

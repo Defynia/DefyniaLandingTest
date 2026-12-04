@@ -16,8 +16,6 @@ export class SequenceStage {
       return false;
     }
     if (this.disposed) return true;
-    const n = this.tl.frames - 1;
-    this.stage.closest('.chapter').dataset.steps = JSON.stringify(this.tl.steps.map(([a, b]) => [a / n, b / n]));
     this.base = base;
     this.ext = 'webp';
     if (this.tl.formats.includes('avif')) {

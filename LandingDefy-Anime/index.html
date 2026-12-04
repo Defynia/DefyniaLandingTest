@@ -142,10 +142,10 @@
   </div>
 </section>
 
-<!-- ═════════ PRODUCTOS: cada uno con su recorrido de cámara (js/scenes/*) ═════════ -->
+<!-- ═════════ PRODUCTOS: secuencias renderizadas en Blender (assets/sequences/*) ═════════ -->
 <div class="products" id="soluciones">
 
-  <section class="chapter" id="red" data-scene="fortinet" data-sequence="fortinet" aria-labelledby="red-title">
+  <section class="chapter" id="red" data-sequence="fortinet" data-steps="[[0.06,0.241],[0.302,0.482],[0.518,0.678],[0.739,0.94]]" aria-labelledby="red-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="red-title">FortiGate</h2>
@@ -163,7 +163,7 @@
     </div>
   </section>
 
-  <section class="chapter" id="aruba" data-scene="aruba" data-sequence="aruba" aria-labelledby="aruba-title">
+  <section class="chapter" id="aruba" data-sequence="aruba" data-steps="[[0.08,0.302],[0.382,0.578],[0.618,0.759],[0.799,0.96]]" aria-labelledby="aruba-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="aruba-title">HPE Aruba Networking</h2>
@@ -196,7 +196,7 @@
     </div>
   </section>
 
-  <section class="chapter" id="nutanix" data-scene="nutanix" data-sequence="nutanix" aria-labelledby="nutanix-title">
+  <section class="chapter" id="nutanix" data-sequence="nutanix" data-steps="[[0.06,0.241],[0.281,0.462],[0.503,0.658],[0.698,0.92]]" aria-labelledby="nutanix-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="nutanix-title">Nutanix</h2>
@@ -219,7 +219,7 @@
     </div>
   </section>
 
-  <section class="chapter" id="datos" data-scene="veeam" data-stage="diagram" aria-labelledby="data-title">
+  <section class="chapter" id="datos" data-stage="diagram" data-steps="[[0.06,0.26],[0.3,0.48],[0.52,0.68],[0.72,0.94]]" aria-labelledby="data-title">
     <div class="chapter__pin">
       <header class="chapter__head">
         <h2 class="chapter__title" id="data-title">Veeam</h2>
@@ -352,8 +352,8 @@
 </section>
 
 <!-- ═════════ CONTACTO ═════════ -->
-<!-- Llena data-email / data-phone (formato internacional, p. ej. +52 55 1234 5678) para mostrar los datos y botones (ver README). -->
-<section class="section section--alt contact" id="contacto" aria-labelledby="contact-title" data-email="" data-phone="">
+<!-- Llena data-email, data-phone (formato internacional, p. ej. +52 55 1234 5678) y data-city para mostrar los datos y botones (ver README). -->
+<section class="section section--alt contact" id="contacto" aria-labelledby="contact-title" data-email="" data-phone="" data-city="">
   <div class="wrap">
     <h2 class="contact__title" id="contact-title" data-split-chars>Hablemos.</h2>
     <p class="section__lead" data-reveal>Agenda un diagnóstico sin costo. Un especialista te contacta en menos de un día hábil.</p>
@@ -379,15 +379,16 @@
         <label class="form__hp" aria-hidden="true">No llenar<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
         <div class="form__captcha" data-captcha></div>
         <div class="form__foot">
+          <p class="form__legal">Al enviar el formulario aceptas el tratamiento de tus datos conforme al <a href="aviso-de-privacidad.html">Aviso de privacidad</a>.</p>
           <button class="btn btn--lg" type="submit">Solicitar diagnóstico</button>
           <p class="form__status" role="status" aria-live="polite"></p>
         </div>
       </form>
-      <div class="contact__aside" data-reveal>
+      <div class="contact__aside" data-reveal hidden>
         <dl class="channels" id="canales">
-          <div><dt>Correo</dt><dd data-channel="email">[Correo de ventas]</dd></div>
-          <div><dt>Teléfono</dt><dd data-channel="phone">[Teléfono]</dd></div>
-          <div><dt>Ubicación</dt><dd>[Ciudad, México]</dd></div>
+          <div hidden><dt>Correo</dt><dd data-channel="email"></dd></div>
+          <div hidden><dt>Teléfono</dt><dd data-channel="phone"></dd></div>
+          <div hidden><dt>Ubicación</dt><dd data-channel="city"></dd></div>
         </dl>
         <div class="contact__actions">
           <a class="link-more" data-cta="email" hidden>Escribir por correo</a>
@@ -410,6 +411,7 @@
         <li><a href="#soluciones">Soluciones</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li><a href="aviso-de-privacidad.html">Aviso de privacidad</a></li>
       </ul>
     </div>
   </div>

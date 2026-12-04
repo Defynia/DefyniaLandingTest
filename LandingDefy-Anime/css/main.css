@@ -6,7 +6,6 @@
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-word: Outfit, var(--font-display); /* solo el wordmark: es la letra del logotipo */
-  --font-code: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
 
   --brand: #6610F2;               /* morado del escudo */
   --bg: #ffffff;
@@ -20,7 +19,6 @@
   --field: #ffffff;
   --nav: rgba(255, 255, 255, .78);
   --plate: rgba(255, 255, 255, .92);
-  --plate-fg: #1d1d1f;
   --ok: #1d8a3a;
   --error: #d70015;
 
@@ -34,14 +32,14 @@
   :root:not([data-theme="light"]) {
     --bg: #000000; --bg-alt: #161617; --tile: #1d1d1f; --tile-alt: #000000;
     --fg: #f5f5f7; --fg-2: #86868b; --link: #b39dfa; --line: rgba(255, 255, 255, .16);
-    --field: #1d1d1f; --nav: rgba(22, 22, 23, .78); --plate: rgba(29, 29, 31, .92); --plate-fg: #f5f5f7;
+    --field: #1d1d1f; --nav: rgba(22, 22, 23, .78); --plate: rgba(29, 29, 31, .92);
     --ok: #30d158; --error: #ff6961;
   }
 }
 :root[data-theme="dark"] {
   --bg: #000000; --bg-alt: #161617; --tile: #1d1d1f; --tile-alt: #000000;
   --fg: #f5f5f7; --fg-2: #86868b; --link: #b39dfa; --line: rgba(255, 255, 255, .16);
-  --field: #1d1d1f; --nav: rgba(22, 22, 23, .78); --plate: rgba(29, 29, 31, .92); --plate-fg: #f5f5f7;
+  --field: #1d1d1f; --nav: rgba(22, 22, 23, .78); --plate: rgba(29, 29, 31, .92);
   --ok: #30d158; --error: #ff6961;
   color-scheme: dark;
 }
@@ -153,7 +151,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .stage::after { content: ""; position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--fg-2); animation: spin 1s linear infinite; }
 .stage[data-state]::after { display: none; }
-.stage[data-state="no-webgl"]::before, .stage[data-state="no-model"]::before { content: "La vista 3D no está disponible en este navegador."; position: absolute; inset: 0; display: grid; place-items: center; color: var(--fg-2); }
+.stage[data-state="error"]::before { content: "No se pudo cargar la animación."; position: absolute; inset: 0; display: grid; place-items: center; color: var(--fg-2); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .captions { position: absolute; z-index: 2; left: var(--pad); bottom: 16vh; width: min(24rem, 30%); display: grid; }
 .captions li { grid-area: 1 / 1; align-self: end; }
@@ -164,13 +162,6 @@ h1, h2, h3, p { margin: 0; }
 .chapter__note { position: absolute; z-index: 2; left: var(--pad); bottom: 4vh; width: min(24rem, 30%); font-size: .75rem; line-height: 1.33; letter-spacing: -.01em; color: var(--fg-2); }
 
 /* Etiquetas 3D: placa clara u oscura según el tema */
-.tech-labels { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.tech-labels g { transition: opacity .3s; }
-.tech-labels line { stroke: var(--fg-2); stroke-width: 1; }
-.tech-labels circle { fill: var(--brand); }
-.tech-labels circle.ring { fill: none; stroke: var(--brand); stroke-opacity: .45; }
-.tech-labels .plate { fill: var(--plate); stroke: var(--line); stroke-width: 1; }
-.tech-labels text { fill: var(--plate-fg); font: 500 12px var(--font); letter-spacing: -.01em; }
 
 /* ═════════ SECCIONES ═════════ */
 .section { padding: clamp(5rem, 12vw, 9rem) 0; background: var(--bg); }
@@ -229,6 +220,18 @@ h1, h2, h3, p { margin: 0; }
 .form__status { font-size: .875rem; color: var(--fg-2); }
 .form__status[data-kind="ok"] { color: var(--ok); }
 .form__status[data-kind="error"] { color: var(--error); }
+.legal { padding: 120px 0 6rem; }
+.legal .wrap { max-width: 46rem; }
+.legal__title { font: 600 clamp(2.25rem, 5vw, 3rem)/1.08 var(--font-display); letter-spacing: -.005em; }
+.legal__date { margin-top: .5rem; color: var(--fg-2); font-size: .875rem; }
+.legal h2 { margin-top: 2.5rem; font: 600 1.3125rem/1.3 var(--font-display); letter-spacing: .011em; }
+.legal p, .legal ul { margin-top: .75rem; }
+.legal ul { padding-left: 1.2rem; list-style: disc; }
+.legal li + li { margin-top: .4rem; }
+.legal__back { margin-top: 3rem; }
+.form__legal { flex-basis: 100%; font-size: .8125rem; color: var(--fg-2); }
+.form__legal a, .footer__links a[href$="privacidad.html"] { text-decoration: underline; text-underline-offset: .15em; }
+.contact__grid:has(> .contact__aside[hidden]) { grid-template-columns: minmax(0, 46rem); }
 .channels { display: grid; }
 .channels div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .channels div:first-child { padding-top: 0; }

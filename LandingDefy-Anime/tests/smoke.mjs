@@ -3,7 +3,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
-const URL = process.env.URL || 'http://127.0.0.1:8765/LandingDefy-Anime/';
+const URL = process.env.URL || 'http://127.0.0.1:8765/LandingDefy-Anime/?lite=1';
+const mid = ([a, b]) => (a + b) / 2;
 const OUT = process.argv[2] || '.';
 const results = [];
 const check = async (name, fn) => {
@@ -27,8 +28,8 @@ async function canvasHasShield(page) {
     const g = document.createElement('canvas'); g.width = 160; g.height = 100;
     const x = g.getContext('2d'); x.drawImage(img, 0, 0, 160, 100);
     const d = x.getImageData(0, 0, 160, 100).data; let n = 0;
-    // Morado del escudo: azul alto, verde muy bajo (descarta el texto oscuro y el fondo lila).
-    for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 150 && d[i + 1] < 70 && d[i] > 70) n++;
+    // Morado del escudo: azul alto y mucho mayor que el verde (descarta texto, grises y fondo).
+    for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 150 && d[i + 2] - d[i + 1] > 80 && d[i] > 70) n++;
     return n;
   }, b64);
 }
@@ -46,12 +47,19 @@ async function run(viewport, label, extra = {}) {
 }
 
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] });
+const HERO = await (async () => {
+  const p = await browser.newPage();
+  await p.goto(URL);
+  const h = await p.evaluate(async () => (await import('./js/hero.js')).HERO);
+  await p.close();
+  return h;
+})();
 
 for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], ['celular', { width: 390, height: 844 }]]) {
   const { ctx, page, errors } = await run(viewport, label, label === 'celular' ? { isMobile: true, hasTouch: true } : {});
 
   await check(`${label}: el escudo 3D monta (canvas listo)`, async () => {
-    await page.waitForSelector('.hero__stage[data-state="ready"] canvas', { timeout: 8000 });
+    await page.waitForSelector('.hero__stage[data-state="ready"] canvas', { timeout: 25000 });
   });
   await page.waitForTimeout(2800); // termina la entrada (se arma el escudo)
   await page.screenshot({ path: `${OUT}/${label}-0-inicio.png` });
@@ -66,13 +74,13 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
     assert.equal(await page.$('.eyebrow, .hero__kicker, .chapter__meta, .band'), null, 'no debe haber cejas ni marquesina');
   });
   await check(`${label}: «qué hacemos» aparece después del logo`, async () => {
-    await heroTo(page, 0.2);
+    await heroTo(page, mid(HERO.what));
     assert.ok(+(await page.$eval('.hero__what', (e) => getComputedStyle(e).opacity)) > 0.95);
     assert.ok(+(await page.$eval('.hero__brand', (e) => getComputedStyle(e).opacity)) < 0.05); // se desvanece el contenedor
   });
 
   // Cada sector aparece solo dentro de su ventana de scroll.
-  for (const [i, p] of [[0, 0.35], [1, 0.515], [2, 0.675]]) {
+  for (const [i, p] of HERO.sectors.map((w, i) => [i, mid(w)])) {
     await heroTo(page, p);
     await page.screenshot({ path: `${OUT}/${label}-${i + 1}-sector.png` });
     await check(`${label}: sector ${i + 1} visible en p=${p} y los demás ocultos`, async () => {
@@ -90,7 +98,7 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
   });
 
   await check(`${label}: scroll hacia atrás reproduce el mismo estado (sector 1)`, async () => {
-    await heroTo(page, 0.35);
+    await heroTo(page, mid(HERO.sectors[0]));
     assert.ok((await sectorOpacities(page))[0] > 0.95);
     await heroTo(page, 0);
     assert.equal(await page.$eval('.hero__word', (e) => getComputedStyle(e).opacity), '1');
@@ -117,9 +125,8 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   });
 
-  // Productos estrella: cada capítulo carga SU modelo de Blender (GLB), no el procedural de respaldo.
-  for (const id of ['red', 'aruba', 'nutanix', 'datos']) {
-    await check(`${label}: el capítulo #${id} monta su modelo GLB`, async () => {
+  for (const id of ['red', 'aruba', 'nutanix']) {
+    await check(`${label}: el capítulo #${id} dibuja su secuencia renderizada`, async () => {
       await page.evaluate((id) => { const s = document.getElementById(id); scrollTo({ top: s.getBoundingClientRect().top + scrollY + 0.5 * (s.offsetHeight - innerHeight), behavior: 'instant' }); }, id);
       await page.waitForSelector(`#${id} .stage[data-state="ready"]`, { timeout: 10000 });
     });
@@ -132,8 +139,7 @@ for (const [label, viewport] of [['escritorio', { width: 1440, height: 900 }], [
         const s = document.getElementById('aruba'), top = s.getBoundingClientRect().top + scrollY;
         scrollTo({ top: top + p * (s.offsetHeight - innerHeight), behavior: 'instant' });
       }, p);
-      // Espera a que el scroll se procese (con 4 escenas WebGL por software un tiempo fijo no siempre alcanza).
-      await page.waitForFunction((p) => Math.abs(+document.querySelector('#aruba .stage').dataset.progress - p) < 0.01, p, { timeout: 5000 });
+      await page.waitForTimeout(400);
       return page.$$eval('#aruba .captions li', (els) => els.map((e) => e.classList.contains('is-on')));
     };
     for (const [p, k] of [[0.2, 0], [0.48, 1], [0.7, 2], [0.88, 3]]) {

@@ -3,7 +3,6 @@
 import { animate, createDrawable, createTimeline, onScroll, stagger, splitText, utils } from 'animejs';
 import { scrub, track } from './scroll.js';
 import { HERO } from './hero.js';
-import sceneDefs from './scenes/index.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -74,7 +73,7 @@ export function pinProgress() {
 /** Productos: el encabezado entra al llegar; los textos se encienden uno a uno, sincronizados con la cámara. */
 export function chapters() {
   $$('.chapter').forEach((ch) => {
-    const def = sceneDefs[ch.dataset.scene];
+    const steps = JSON.parse(ch.dataset.steps);
     const caps = $$('.captions li', ch);
     linked(createTimeline({ defaults: { ease: 'out(3)' }, autoplay: false })
       .add($('.chapter__head', ch), { opacity: [0, 1], y: [60, 0], duration: 600 }, 300)
@@ -84,7 +83,7 @@ export function chapters() {
     links.push(track(ch, {
       enter: 'top top', leave: 'bottom bottom',
       onUpdate: (p) => caps.forEach((li, i) => {
-        const [a, b] = (ch.dataset.steps ? JSON.parse(ch.dataset.steps) : def.steps)[i];
+        const [a, b] = steps[i];
         li.classList.toggle('is-on', p >= a && p <= b);
       }),
     }));

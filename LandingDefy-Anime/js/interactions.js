@@ -90,6 +90,7 @@ export function contactLinks() {
   const sec = document.getElementById('contacto');
   const email = sec.dataset.email.trim();
   const phone = sec.dataset.phone.trim();
+  const city = sec.dataset.city.trim();
   if (email) {
     menuLink('email', `mailto:${email}`, email);
     show(sec, 'email', `mailto:${email}?subject=${encodeURIComponent('Solicitud de diagnóstico de seguridad')}`);
@@ -101,6 +102,8 @@ export function contactLinks() {
     menuLink('whatsapp', `https://wa.me/${digits}`);
     setChannel(sec, 'phone', phone, `tel:+${digits}`);
   }
+  if (city) setChannel(sec, 'city', city);
+  if (email || phone || city) sec.querySelector('.contact__aside').hidden = false;
 }
 
 function show(sec, key, href) {
@@ -111,10 +114,15 @@ function show(sec, key, href) {
 
 function setChannel(sec, key, text, href) {
   const dd = sec.querySelector(`[data-channel="${key}"]`);
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = text; // textContent: el dato nunca se interpreta como HTML
-  dd.replaceChildren(a);
+  if (href) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = text; // textContent: el dato nunca se interpreta como HTML
+    dd.replaceChildren(a);
+  } else {
+    dd.textContent = text;
+  }
+  dd.parentElement.hidden = false;
 }
 
 function menuLink(key, href, text) {

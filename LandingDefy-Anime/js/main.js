@@ -2,7 +2,6 @@
 // de movimiento se revierten (estilos, observers de scroll, splits de texto) y se reconstruyen.
 import { createScope } from 'animejs';
 import * as scenes from './animations.js';
-import sceneDefs from './scenes/index.js';
 import { themeSwitch, navMenu, contactLinks } from './interactions.js';
 import { contactForm } from './form.js';
 import { layers } from './layers.js';
@@ -15,7 +14,7 @@ const later = (load) => {
   return () => { dead = true; off && off(); };
 };
 const softGPU = (() => {
-  if (/[?&]lite=1/.test(location.search)) return false;
+  if (/[?&]lite=1\b/.test(location.search)) return false;
   try {
     const gl = document.createElement('canvas').getContext('webgl');
     if (!gl) return true;
@@ -27,7 +26,7 @@ const softGPU = (() => {
     return true;
   }
 })();
-const products = (ctx) => later(() => import('./three/SceneManager.js').then((m) => m.mountProductScenes(ctx, sceneDefs)));
+const products = (ctx) => later(() => import('./products.js').then((m) => m.mountProducts(ctx)));
 
 themeSwitch();
 navMenu();
